@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.woff2 binary
+docs/index.html linguist-generated=true -diff
+materials/data/*.json linguist-generated=true
+content/*.inc linguist-documentation=true
+content/journey/*.inc linguist-documentation=true

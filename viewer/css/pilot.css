@@ -1,0 +1,45 @@
+.model6,.burden6{margin:var(--xl) 0;padding:var(--xl) 0;border-block:var(--rule)}
+.model6 p,.pilotVI p{max-width:66ch}
+.toolsVI,.underVI{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sm);margin:var(--md) 0}
+.underVI{justify-content:space-between}
+.underVI span,#track6,#counts6,.burden6 span,#atoms6 small{font:14px/1.6 var(--mono);color:var(--ice)}
+#track6,#counts6,#atoms6 small{display:block;margin:var(--md) 0}
+#track6{border-block:var(--rule);padding:var(--md) 0}
+#track6 strong,.pilotVI b{color:var(--ember)}
+#rays6,#flow6,#scene6{display:block;width:100%;height:clamp(330px,51svh,550px);cursor:crosshair;touch-action:pan-y}
+#scene6{cursor:grab;height:clamp(295px,43svh,416px)}
+.lensVI{display:grid;grid-template-columns:1fr 1.25fr;align-items:center;gap:var(--xl);padding-top:var(--xl);margin-top:var(--xl);border-top:var(--rule)}
+.lensVI select,#trace6{font:14px var(--mono)}
+#motif6{margin:var(--xs) 0}
+#xyz6 table{min-width:0;max-width:600px;font:14px/1.6 var(--mono)}
+#xyz6 td,#xyz6 th{white-space:nowrap}
+#cross6{margin-block:var(--sm)}
+.burden6 strong{font:clamp(38px,6vw,84px)/1.2 var(--serif);letter-spacing:-.05em;margin-right:var(--sm)}
+.burden6 span{display:block;color:var(--ember)}
+.burden6 details{margin:var(--md) 0 0!important}
+@media screen and (max-width:760px){
+.lensVI{grid-template-columns:1fr;gap:var(--md)}
+.toolsVI{gap:var(--xs)}
+.toolsVI button{font-size:13px;padding:var(--sm)}
+.lensVI select,#trace6{font-size:13px;padding:var(--sm)}
+#rays6,#flow6{height:354px}
+}
+@media print{
+ .pilotVI{break-before:page;break-inside:avoid}
+ .pilotVI .print{display:block!important}
+ .burden6,.model6{break-inside:avoid}
+ .burden6 strong{font-size:27pt}
+ .burden6 details{display:none!important}
+}
+.pilotVI{padding-block:var(--xxl)}
+.pilotVI h2{font-size:clamp(32px,4.2vw,62px);max-width:24ch}
+.pilotVI .tag{margin-bottom:var(--sm)}
+.timesV button{white-space:nowrap}
+@media screen and (max-width:600px){
+ .timesV span{flex-basis:100%}
+ .timesV button{padding:var(--xs) var(--sm)}
+ #desk #pairRead div{font-size:12px;line-height:1.18}
+ #desk #pairRead strong{white-space:nowrap;font-size:14px}
+ #desk .dtabs button{padding-inline:var(--xs)}
+ #desk #zooms button{padding-inline:var(--xs)}
+}

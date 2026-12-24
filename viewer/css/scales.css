@@ -1,0 +1,100 @@
+#opening #shot h1{font:clamp(66px,9vw,156px)/1 var(--serif);letter-spacing:-.06em;margin:var(--sm) 0}
+#shot .glossV{font:1.1rem/1.4 var(--sans);color:var(--ice);margin:var(--md) 0 var(--lg)}
+#shot .captionV{font:15px/1.38 var(--sans);margin-block:var(--sm);color:var(--light)}
+#shot .copy p{font-size:clamp(17px,1.52vw,24px)}
+#opening #shot figure{height:calc(98svh - var(--head))}
+.timesV,.editV{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sm);margin:var(--md) 0}
+.timesV span,.parallelV a,.timesV button{font:13px var(--mono)}
+.parallelV{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--xl);margin-block:var(--xl)}
+.parallelV>div{border-top:var(--rule);padding:var(--md) 0;font-size:1.12rem;max-width:49ch}
+.parallelV b{display:block;color:var(--ice);margin-bottom:var(--sm)}
+.parallelV div:nth-child(even) b{color:var(--ember)}
+#tracks button{font-variant-numeric:tabular-nums}
+#desk.guiding[data-guide="0"][data-intro="0"] #originV{visibility:hidden}
+#desk.guiding #gwords{font-size:1rem}
+#desk.guiding #gline{min-height:calc(3.9rem + var(--md))}
+#desk.guiding #guidedRead{max-width:100%}
+#desk:not(.guiding) #originV{display:none}
+#desk.guiding:is([data-guide="2"],[data-guide="3"]) #groupGo{display:none!important}
+#desk.guiding #headIV{font-size:13px}
+#curveV{margin-top:var(--md)}
+#revealV{color:var(--ice);border-color:var(--ice)}
+#test .gatesV dt{color:var(--ice);margin-top:var(--md)}
+#test .gatesV dd{margin:var(--xs) 0 var(--md)}
+#test details{margin-block:var(--lg)}
+#paper [contenteditable]{outline:1px dashed var(--ice);padding:var(--sm)}
+#paper .editV small{flex-basis:100%}
+#paper .msFig{padding:var(--lg) 0;border-block:var(--rule);margin-block:var(--xl);break-inside:avoid}
+#paper .msFig h4{font:normal 1.55rem/1.2 var(--serif);letter-spacing:-.02em;margin:0 0 var(--md);color:var(--ivory)}
+#paper .msFig figcaption{display:block;margin:var(--md) 0 0;font:1rem/1.5 var(--sans);color:var(--light)}
+#paper .msFig table{width:100%;min-width:0;table-layout:fixed;font:15px/1.4 var(--sans)}
+#paper .msFig td,#paper .msFig th{padding:var(--sm) var(--xs);white-space:normal;text-align:left;vertical-align:top;font-variant-numeric:tabular-nums}
+#paper .msFig .mBar{display:block;height:var(--sm);background:var(--dark);margin:var(--xs) 0}
+.mBar i{display:block;background:var(--ice);height:100%}
+.msFig .twoV{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:var(--md)}
+.msFig .twoV .lengthV{font:1rem/1.8 var(--mono)}
+#paper .msFig .stepV{max-width:520px;margin:auto}
+#paper .msFig .stepV svg{font:14px var(--mono)}
+#paper .msFig .repV{display:grid;grid-template-columns:minmax(7em,1fr) 2fr 4em;gap:var(--sm);align-items:center;font:1rem var(--sans);margin:var(--md) 0}
+#paper .msFig .repV i{background:var(--ember)}
+#paper .msFig .repV .mBar{height:var(--md)}
+#paper .msFig .repV b{font:15px var(--mono);text-align:right}
+#paper .msFig .repV small{font:14px var(--sans)}
+#paper .appendV{font-size:1rem}
+#paper .appendV p{max-width:72ch}
+@media screen and (max-width:760px){
+ #opening #shot{display:flex;flex-direction:column}
+ #opening #shot .copy{display:contents}
+ #opening #shot .copy .tag{display:none}
+ #opening #shot h1{font-size:clamp(48px,13vw,72px);margin:var(--sm) 0 var(--xs)}
+ #opening #shot .glossV{font-size:14px;margin:0}
+ #opening #shot figure{height:clamp(252px,39svh,370px);order:1;margin:0}
+ #opening #shot .actions{order:2}
+ #opening #shot .captionV{font-size:13px;text-align:center}
+ #opening #shot .captionV{font:12px/1.25 var(--sans)}
+ #opening #shot .tools{display:none}
+ .parallelV{gap:0 var(--md)}
+ .parallelV>div{font-size:.94rem}
+ .parallelV a{font-size:12px}
+ #desk.guiding #headIV{font-size:11px}
+ #desk.guiding #gwords{min-height:5.4em;font-size:15px}
+ #desk.guiding #guidedRead{font-size:13px}
+ .timesV span{flex-basis:100%}
+ .timesV button{font-size:12px;padding:var(--sm) var(--xs);flex:1;min-height:44px}
+ .timesV{gap:var(--xs)}
+ .msFig .twoV{grid-template-columns:1fr}
+ #paper .msFig table{font-size:13px}
+ #paper .msFig .repV{font-size:14px}
+ #paper .msFig figcaption{font-size:15px}
+}
+@media print{
+ #paper #fig10{break-before:auto}
+ #confidence #medianV{display:none}
+ #confidence .gapRead{margin:0}
+ #confidence .gapLede{margin:var(--sm) 0}
+ #confidence .paperGap{margin-block:var(--xs)}
+ #confidence .gapStill{max-height:49mm}
+ #confidence .scrolltable td,#confidence .scrolltable th{padding:var(--xs)}
+ .summary #hinge,.summary #outcome{break-inside:avoid!important}
+ #test summary{list-style:none;display:block;font-weight:600;break-after:avoid}
+ #test details{display:block;break-inside:avoid;margin-block:var(--sm);padding:0}
+ #test details p,#test .gatesV{font-size:10pt;line-height:1.4}
+ #test .gatesV dt{margin-top:var(--sm)}
+ #test .gatesV dd{margin-bottom:var(--sm)}
+ #test h2,#test h3{break-after:avoid}
+ .summary #test{break-before:page}
+ #paper .msFig .repV b{color:var(--ivory)}
+
+ #paper .msFig{margin:var(--md) 0;padding:var(--md) 0}
+ #paper .msFig h4{font-size:15pt}
+ #paper .msFig figcaption,#paper .msFig table,#paper .appendV p{font-size:10pt}
+ #paper .msFig td,#paper .msFig th{padding:var(--xs)}
+ #paper .msFig .repV .mBar{background:var(--fog)}
+ #paper .msFig .stepV{max-width:100mm}
+ #opening #shot figure{height:auto}
+ #opening #shot h1{font-size:34pt}
+ #paper .msFig .repV{margin-block:var(--sm)}
+ .parallelV{break-inside:avoid}
+ .parallelV>div{font-size:10pt}
+ #test details:not([open]){display:none}
+}

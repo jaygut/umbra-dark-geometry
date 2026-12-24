@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Umbra · Dark Geometry · Industrial enzyme discovery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Can local geometry help a chemist choose which proteins to test? Explore 4,992 predicted structures through measured sites, search evidence and one unresolved case.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; object-src 'none'">
+<style>[[umbra:text:materials/design/theme.css]][[umbra:text:viewer/css/layout.css]][[umbra:text:viewer/css/instruments.css]][[umbra:text:viewer/css/sensitivity.css]][[umbra:text:viewer/css/sequence.css]][[umbra:text:viewer/css/scales.css]][[umbra:text:viewer/css/pilot.css]][[umbra:text:viewer/css/case.css]]</style><noscript><style>.print,#paper[hidden]{display:block!important}.screen,#rail,button,canvas,input,select{display:none!important}#opening{min-height:auto}#shot{display:block;position:relative}main{padding-top:0}</style></noscript></head><body>
+[[umbra:text:content/navigation.inc]]<main id="story"><div class="print title">UMBRA &nbsp; / &nbsp; Dark Geometry · VI · 24 December 2026</div>[[umbra:text:content/journey/01-opening.inc]][[umbra:text:content/journey/02-origin.inc]][[umbra:text:content/journey/03-twilight.inc]][[umbra:text:content/journey/04-hinge.inc]][[umbra:text:content/journey/05-confidence.inc]][[umbra:text:content/journey/06-landscape.inc]][[umbra:text:content/journey/07-frontier.inc]][[umbra:text:content/journey/08-exception.inc]][[umbra:text:content/journey/09-records.inc]][[umbra:text:content/journey/10-outcome.inc]][[umbra:text:content/journey/11-toAtlas.inc]][[umbra:text:content/journey/12-map.inc]][[umbra:text:content/journey/13-selection.inc]][[umbra:text:content/journey/14-shifts.inc]][[umbra:text:content/journey/15-mirror.inc]][[umbra:text:content/journey/16-change.inc]][[umbra:text:content/journey/17-path.inc]][[umbra:text:content/journey/18-case.inc]][[umbra:text:content/journey/19-test.inc]][[umbra:text:content/journey/20-return.inc]][[umbra:text:content/print-sources.inc]]</main>
+[[umbra:text:content/paper.inc]][[umbra:text:content/colophon.inc]]<script>const palette=[[umbra:text:materials/design/palette.json]],rgbValues=[[umbra:text:materials/design/channels.json]],spaces=[[umbra:text:materials/design/spacing.json]],data=[[umbra:text:materials/data/panels.json]],meshes=[[umbra:text:materials/data/surfaces.json]];const paths=[[umbra:text:content/path-labels.json]],trackInfo=[[umbra:text:content/stage-notes.json]],measures=[[umbra:text:materials/data/backbone.json]];
+[[umbra:text:viewer/js/molecules.js]]
+[[umbra:text:viewer/js/atlas.js]]
+[[umbra:text:viewer/js/pipeline-tour.js]]
+[[umbra:text:viewer/js/backbone.js]]
+const third=[[umbra:text:materials/data/comparisons.json]];[[umbra:text:viewer/js/sensitivity.js]]
+[[umbra:text:viewer/js/sequence.js]]
+const gapData=[[umbra:text:materials/data/confidence.json]];[[umbra:text:viewer/js/confidence.js]]
+[[umbra:text:viewer/js/scale-transitions.js]]
+const observed=[[umbra:text:materials/data/matches.json]];
+const sample=[[umbra:text:materials/data/nomination.json]];
+[[umbra:text:viewer/js/environmental-panel.js]]
+[[umbra:text:viewer/js/nomination.js]]
+[[umbra:text:viewer/js/navigation.js]]
+</script></body></html>
