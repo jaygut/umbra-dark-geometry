@@ -25,8 +25,8 @@ function drawGap(){
  if(!gapField.clientWidth)return;
  let [c,w,h]=prepare('gField'),a=gapPad,b=w-12,x=q=>a+(b-a)*q/10000,top=34,bottom=h-32,H=bottom-top;
  let s=w<510?10:12,cy=j=>top+H*(1-j);
- const active=chosen6(),highlight=filter6&&gapGroups[1].some(d=>d[0]===active.id)||(!filter6&&active.id===sample.id&&gapSweep===4495&&epochV===4);
- let focus=highlight?active.q:7447,focusName=highlight?active.id:E;
+ const active=chosen6(),highlight=(filter6||status7.pin)&&gapGroups[1].some(d=>d[0]===active.id)||(!filter6&&active.id===sample.id&&gapSweep===4495&&epochV===4);
+ let focus=highlight?active.q:7447,focusName=highlight?active.id:E,absent=!highlight&&(filter6||status7.pin);
  for(let n=0;n<=4;n++){
   let t=x(n*2500);
   seg(c,[t,top],[t,bottom],'steel',1,[1,5]);
@@ -38,14 +38,15 @@ function drawGap(){
   for(let n of [0,.5,1]){let y=cy(n);seg(c,[a,y],[b,y],'steel',1,[2,5]);textAt(c,100*n+'%',a-5,y,'light','right',s)}
  }else{
   seg(c,[a,cy(.685)],[b,cy(.685)],'dark');
-  textAt(c,'Known enzymes · 49',a,ctr0,'ice','left',s+1);
+  textAt(c,'Controls · 49',a,ctr0,'ice','left',s+1);
   textAt(c,['Environmental','Matched','Nominated'][filter6]+' · '+num(gapGroups[1].length),a,cy(.685)+11,'ivory','left',s+1)
  }
- for(let [z,ink,dash] of [[7000,'gray',[5,5]],[7167,'ice',[2,3]],[focus,'ember',[1,2]]])seg(c,[x(z),top-4],[x(z),bottom],ink,1,dash)
+ for(let [z,ink,dash] of [[7000,'gray',[5,5]],[7167,'ice',[2,3]],...(absent?[]:[[focus,'ember',[1,2]]])])seg(c,[x(z),top-4],[x(z),bottom],ink,1,dash)
  const where=focus<5000?1:-1;
- seg(c,[x(focus),top-5],[x(focus)+9*where,15],'ember',1);
+ if(!absent)seg(c,[x(focus),top-5],[x(focus)+9*where,15],'ember',1);
  let caption=(w<470?(highlight?active.id===sample.id?'Nominee':'Selected':'Opening'):focusName)+' · '+pc6(focus);
- textAt(c,caption,x(focus)+13*where,13,'ember',where>0?'left':'right',s);
+ if(!absent)textAt(c,caption,x(focus)+13*where,13,'ember',where>0?'left':'right',s);
+ else textAt(c,'Selection outside this group',a,13,'gray','left',s);
  let pin=null;
  if(!gapMode){
   gapLayout=[packGap(gapData.R,x,Math.min(11,H*.04),H*.29,ctr0),packGap(gapGroups[1],x,Math.min(5,w*.0065),H*.54,ctr1)];
@@ -56,7 +57,7 @@ function drawGap(){
     c.globalAlpha=i?(.53+.43*(.5+.5*Math.cos(l*.21+q*.001)))*gapPct:1;
     c.beginPath();c.arc(a,y,r,0,Math.PI*2);c.fill();
     if(!i&&r>1.25){c.fillStyle=tint('ground');c.beginPath();c.arc(a,y,r*.42,0,2*Math.PI);c.fill();c.fillStyle=tint('ice')}
-    if(key===focusName)pin=[a,y];
+    if(!absent&&key===focusName)pin=[a,y];
    }
    c.globalAlpha=1
   })
@@ -68,7 +69,7 @@ function drawGap(){
    let below=gapCounts(arr,gapSweep)[0];
    dotAt(c,[x(gapSweep),cy(below/arr.length)],4,i?'ivory':'ice',true);
   });
-  if(!filter6||highlight)pin=[x(focus),cy(gapCounts(gapGroups[1],focus)[0]/gapGroups[1].length)]
+  if(!absent)pin=[x(focus),cy(gapCounts(gapGroups[1],focus)[0]/gapGroups[1].length)]
  }
  seg(c,[x(gapSweep),top-6],[x(gapSweep),bottom+3],'ivory',1.3);
  if(pin){dotAt(c,pin,6,'ember',true);dotAt(c,pin,3,'ember')}
@@ -83,12 +84,12 @@ function updateGap(t=gapSweep){
   return '<div><strong>'+(i?['Environmental','With a match','Nominated'][filter6]:'Reference')+'</strong><span>'+num(n)+' / '+num(arr.length)+' · '+(100*n/arr.length).toFixed(1)+'%</span><small>'+same+' tied</small></div>'
  }).join('');
  $('gapKey').textContent=(gapMode?'Solid · selected group. Dashed · references. At the white line, a height of 50% means half the group falls below that score.':'Blue rings · references. Pale dots · selected group. Vertical spacing separates marks.')+' The white line counts values strictly below it. The blue minimum and gray guide have no role in screening here.';
- gapField.setAttribute('aria-label',(gapMode?'Fractions strictly below the chosen value. ':'One mark per prediction. ')+$('gDetail').innerText+(filter6&&gapGroups[1].some(d=>d[0]===chosen6().id)||gapSweep===4495&&epochV===4&&chosen6().id===sample.id?' Selected '+chosen6().id+' at '+pc6(chosen6().q)+'.':' Opening model at 0.7447.'));
- listenState('[data-gpick]',gapSweep,'gpick');listenState('[data-gmode]',gapMode,'gmode');drawGap()
+ gapField.setAttribute('aria-label',(gapMode?'Fractions strictly below the chosen value. ':'One mark per prediction. ')+$('gDetail').innerText+((filter6||status7.pin)&&gapGroups[1].some(d=>d[0]===chosen6().id)||gapSweep===4495&&epochV===4&&chosen6().id===sample.id?' Selected '+chosen6().id+' at '+pc6(chosen6().q)+'.':filter6||status7.pin?' Selection outside this group.':' Opening model at 0.7447.'));
+ listenState('[data-gpick]',gapSweep,'gpick');listenState('[data-gmode]',gapMode,'gmode');drawGap();bridge7()
 }
 function initGap(){
  $('gLine').oninput=e=>updateGap(+e.target.value);
- listen('[data-gpick]',el=>{if(+el.dataset.gpick===7447&&filter6)setGroup6(0);updateGap(+el.dataset.gpick)});
+ listen('[data-gpick]',el=>{if(+el.dataset.gpick===7447)status7.pin=false;if(+el.dataset.gpick===7447&&filter6)setGroup6(0);updateGap(+el.dataset.gpick)});
  listen('[data-gmode]',el=>{gapMode=+el.dataset.gmode;gapPct=1;cancelAnimationFrame(gapFrame);updateGap()});
  let move=e=>{let box=gapField.getBoundingClientRect();updateGap((e.clientX-box.left-gapPad)/(box.width-gapPad-12)*10000)};
  gapField.onpointerdown=e=>{gapField.setPointerCapture(e.pointerId);move(e)};

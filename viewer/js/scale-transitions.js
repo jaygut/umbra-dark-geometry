@@ -7,7 +7,7 @@ function changeEpoch(i){
  listenState('[data-epoch]',i,'epoch');
  document.querySelector('.gapLede b').textContent=(100*r.below/r.size).toFixed(1)+'%';
  document.querySelector('.gapPin span').textContent=r.moment+' UTC−5 · '+(i===4?'24':'23')+' Dec 2026';
- $('medianV').textContent=num(r.size)+' environmental models · median '+r.median+'   /   49 selected hydrolase controls · median 0.8332. We left out '+r.excluded+' reused controls. '+(i===4?'Complete selected queue.':'Partial queue.')+' The comparison cannot establish screening performance.';
+ $('medianV').textContent=num(r.size)+' environmental models · median '+r.median+'   /   49 modeled controls · median 0.8332. We left out '+r.excluded+' reused controls. '+(i===4?'Complete selected queue.':'Partial queue.')+' The comparison cannot establish screening performance.';
  $('elapsedV').textContent=(i===4?'Full queue. ':'Historical checkpoint. ')+num(r.n)+' of 5,046 queue rows. Earlier samples are included in later ones. Change the time to compare coverage.';
  syncGap6();updateGap()
 }
@@ -21,7 +21,7 @@ function stepV(i,animate=true){
  ['The second length connects histidine to serine. It supplies Y.','Measure Z','His149 CG to Ser253 OG'],
  ['The aspartate–serine distance closes the triangle. Each side now has its own measurement in ångströms.','Make a point','Each line will move to its own axis.'],
  ['The three lengths locate one point. Each axis measures one side in Å. The point represents the local arrangement.','Show all sites','P00776 · One site · Three lengths in Å'],
- ['Across 27 sites, Q9D6X6 is closest to P00776. Links use the root mean square difference of the three lengths.','Compare pair','26 of 27 have Trypsin hits. Nearby points can differ in function.']
+ ['Across 27 sites, Q9D6X6 is closest to P00776. Links use the root mean square difference of the three lengths.','Compare pair','All 27 carry a Trypsin annotation. For 26, it was the top hit.']
  ][i];
  $('headIV').textContent='Atlas · P00776 · '+(i+1)+'/8';
  $('gwords').textContent=cue[0];$('advance').textContent=cue[1];$('backIV').disabled=!i;
@@ -90,7 +90,35 @@ function initV(){
  all('#paper>p:not(.ref),#paper>h2').forEach(x=>{if(!x.querySelector('a')){if(editing)x.setAttribute('contenteditable','plaintext-only');else x.removeAttribute('contenteditable')}});
  $('editStatus').textContent=editing?'Edit the title and unlinked paragraphs. Save a text copy before reloading.':'Edits stay in this tab until reload. Figures, citations and data remain fixed.';
  };
- $('saveV').onclick=()=>{let a=document.createElement('a'),b=$('paper').cloneNode(true);b.querySelectorAll('.screen,button').forEach(z=>z.remove());b.querySelectorAll('td,th').forEach(e=>e.append('  '));b.querySelectorAll('h4,tr,figcaption,br,svg,span,b').forEach(e=>e.after('\n'));let prose=Array.from(b.children).map(el=>el.textContent.trim()).join('\n\n');a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(prose);a.download='Umbra-Methods.txt';a.click()};
+ $('saveV').onclick=()=>{
+  const a=document.createElement('a'),b=$('paper').cloneNode(true);
+  b.querySelectorAll('.screen,button').forEach(x=>x.remove());
+  const flat=x=>x.textContent.replace(/\s+/g,' ').trim();
+  function toText(x){
+   if(x.matches('table')){
+    const cap=x.querySelector('caption');
+    return [cap&&flat(cap),...Array.from(x.rows,row=>Array.from(row.cells,flat).join('\t'))].filter(Boolean).join('\n')
+   }
+   if(x.matches('.repV')){
+    const parts=Array.from(x.children,flat).filter(Boolean),lines=[];
+    for(let j=0;j<parts.length;j+=2)lines.push(parts[j]+'    '+parts[j+1]);
+    return lines.join('\n')
+   }
+   if(x.matches('.lengthV'))return x.textContent.replace(/\s*\n\s*/g,'\n').replace(/ +/g,' ').trim();
+   if(x.matches('.ref')){
+    const url=x.querySelector('small');const line=flat(url);url.remove();
+    return flat(x)+'\n'+line
+   }
+   if(x.matches('details'))return Array.from(x.children,toText).join('\n\n');
+   if(x.matches('pre'))return x.textContent.trim();
+   if(x.matches('svg'))return x.getAttribute('aria-label')||'';
+   if(x.matches('figure,div:not(.tag)')&&x.children.length)return Array.from(x.children,toText).filter(Boolean).join('\n');
+   return x.textContent.trim()
+  }
+  b.querySelectorAll('br').forEach(x=>x.replaceWith('\n'));
+  const prose=Array.from(b.children,toText).filter(Boolean).join('\n\n').replace(/\u00a0/g,' ')+'\n';
+  a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(prose);a.download='Umbra-Methods.txt';a.click()
+ };
  let detailPrint=[];
  window.addEventListener('beforeprint',()=>{detailPrint=all('#test details').map(e=>e.open);all('#test details').forEach(e=>e.open=true);printV=epochV;printGroup6=filter6;changeEpoch(4)});
  window.addEventListener('afterprint',()=>{all('#test details').forEach((e,i)=>e.open=detailPrint[i]);changeEpoch(printV);setGroup6(printGroup6)})

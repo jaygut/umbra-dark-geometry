@@ -223,7 +223,7 @@ function init61(){
  $('next61').onclick=()=>showModel((mode61+1)%3);
  listen('[data-elimit]',b=>{rule61=+b.dataset.elimit;report61()});
  $('atGap').onclick=()=>{choose6(noRowIndex);setGroup6(2);updateGap(4495);jump('gapLive');$('gapUnit').scrollIntoView({block:'start'});$('gLine').focus({preventScroll:true})};
- $('atMatch').onclick=()=>{choose6(noRowIndex);$('match-case').scrollIntoView({block:'start'});$('pick6').focus({preventScroll:true})};
+ $('atMatch').onclick=()=>{choose6(noRowIndex);expose7($('match-case'));$('match-case').scrollIntoView({block:'start'});$('pick6').focus({preventScroll:true})};
  $('pinCase').onclick=()=>{choose6(noRowIndex);setGroup6(2);updateGap(4495)};
  $('followOne').onclick=()=>{choose6(noRowIndex);jump('exception')};
  for(let [el,fn] of [['sieve',report61],['rankCase',scoreRail61],['foldOne',model61]])new ResizeObserver(fn).observe($(el));

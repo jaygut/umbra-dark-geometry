@@ -49,13 +49,13 @@ function guided(i){
  cancelAnimationFrame(travelFrame);if(guide>=0&&i<0)A.lock=false;seenAtlas=true;guide=i;let on=i>=0,flip=i===4||i===5,scope=i===3||flip;
  $('desk').classList.toggle('guiding',on);$('desk').dataset.guide=i;$('gline').hidden=!on;
  $('field').tabIndex=on?-1:0;
- $('headIV').textContent=on?'Fig. 3 / '+(flip?'Same 26 controls':i===3?'26 controls':'Known controls')+' · '+(i+1)+'/8':'Control sites · 26 of 27 have Trypsin hits';
+ $('headIV').textContent=on?'Fig. 3 / '+(flip?'Same 26 controls':i===3?'26 controls':'Known controls')+' · '+(i+1)+'/8':'Control sites · top Trypsin hit in 26/27';
  if(!on){$('guidedRead').innerHTML='';land();refreshAtlas();redraw();return}
  $('backIV').disabled=!i;
  $('gwords').textContent=[
  'Three lengths locate site 24 of P00776. Each axis measures one side in Å.',
- 'The corresponding atoms form a similar triangle in Q9D6X6. The site difference is '+f5(delta(H,'Q9D6X6',0))+' Å.',
- 'All 27 reference sites are controls. Of these, 26 have Trypsin hits. C1IBY0 joined the pilot later.',
+ 'Q9D6X6 uses Asp245, six positions from the annotation. The site difference is '+f5(delta(H,'Q9D6X6',0))+' Å.',
+ 'All 27 carry a Trypsin annotation. For 26 it was the top profile hit. C1IBY0 arrived later.',
  'Removing C1IBY0 alone changes two nearest neighbors. All reference coordinates stay fixed.',
  'Reference · Q9D6X6 is closer to P00776 by only 0.00581 Å. Keep this pair pinned.',
  'Pilot · Q03424 is now closer to P00776. The near tie reverses across predictions.',

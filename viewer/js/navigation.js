@@ -23,6 +23,9 @@ function switchMode(mode,id=null){
  if(route!=='paper'){redraw();if(guide===0)scaleSlide(timesV[introV])}track()
 }
 function jump(id){
+ const earlier={'hidden-confidence-gap':'hidden-confidence','illusion-of-abundance':'abundance','convergence-of-evidence':'convergence'};if(Object.hasOwn(earlier,id))id=earlier[id];
+ if(id==='repeated'){if(route==='paper')switchMode('full');closeDialogs();document.querySelector('#abundance [data-example7=many]').click();return}
+ if($(id))expose7($(id));
  if(id==='match-case'){if(route==='paper')switchMode('full');closeDialogs();$('atMatch').click();return}
  if(id==='confidence-case'){if(route==='paper')switchMode('full');closeDialogs();$('atGap').click();return}
  if(id==='decision'){$('brief').click();return}
@@ -36,7 +39,7 @@ function jump(id){
  if(paper||route==='paper')switchMode(paper?'paper':'full',id);
  else{closeDialogs();if(!$(id).offsetWidth){route='full';updateMode();redraw()}$(id).scrollIntoView();track()}
 }
-function jumpHash(){let id=location.hash.slice(1);if($(id))jump(id)}
+function jumpHash(){let id=location.hash.slice(1);if(id)jump(id)}
 addEventListener('hashchange',jumpHash);
 function evidence(index){
  closeDialogs();let k=typeof index==='number'?index:stageIndex;
@@ -131,7 +134,7 @@ function track(){
 function den(n){
  let x=data.control.at(-1);
  $('fraction').textContent=x+' / '+n;
- $('denote').textContent=(100*x/n).toFixed(2)+'% · '+(n===104?'All known positives count, including losses in selection.':'Only chains that reached detection count. Fourteen have no match.');
+ $('denote').textContent=(100*x/n).toFixed(2)+'% · '+(n===104?'All 104 controls count, including losses in selection.':'Only chains that reached detection count. Fourteen have no match.');
  all('[data-den]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.den===n))
 }
 document.addEventListener('click',e=>{
@@ -152,7 +155,7 @@ $('sequence').onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefaul
 $('journey').onclick=()=>switchMode('full',route==='short'?current:'opening');
 $('brief').onclick=()=>{document.body.classList.remove('visitAtlas');switchMode('short','opening')};
 $('jump').onclick=()=>$('chapters').showModal();
-$('evidence').onclick=()=>evidence(current==='exception'?'exception':['confidence','landscape','frontier'].includes(current)?'pilot':current==='map'?'atlas':current==='outcome'?'results':['case','test','return'].includes(current)?'business':stageIndex);
+$('evidence').onclick=()=>evidence(['hidden-confidence','abundance','convergence'].includes(current)?'nominees':current==='exception'?'exception':['confidence','landscape','frontier'].includes(current)?'pilot':current==='map'?'atlas':current==='outcome'?'results':['case','test','return'].includes(current)?'business':stageIndex);
 $('motion').onclick=()=>{paused=!paused;manualTurn=false;updateMotion();closeDialogs();track()};
 $('inspect').onclick=()=>{focusMode='cut';side=-1;resetView();model();$('lab').scrollIntoView({block:'center'})};
 $('fromLab').onclick=()=>{guided(-1);choose({...defaults(),run:focusRun,cohort:'cross'});atlasJump()};
@@ -180,5 +183,5 @@ addEventListener('afterprint',()=>{showMirror(mirrorBefore);all('.license').forE
 addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(track)}},{passive:true});
 addEventListener('resize',()=>{track();redraw()});
 $('catalog').innerHTML=Array.from({length:Math.ceil(data.env[0]/10000)},(_,i)=>'<i style="width:'+Math.min(100,(data.env[0]-i*10000)/100)+'%"></i>').join('');
-initSix();init61();slots().forEach(hookSlot);setupThird();initIV();initGap();initV();stream();updateCA();stability();scaleSlide(1);updateMotion();model();showQueue();den(104);refreshAtlas();redraw();track();jumpHash();
+initSix();init61();slots().forEach(hookSlot);setupThird();initIV();initGap();init7();initV();stream();updateCA();stability();scaleSlide(1);updateMotion();model();showQueue();den(104);refreshAtlas();redraw();track();jumpHash();
 document.fonts.ready.then(()=>{redraw();track();jumpHash()})

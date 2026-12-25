@@ -1,6 +1,6 @@
 <section id="toAtlas" class="long" data-label="From sites to measurements"><div class="tag">Journey · Figure 3 &nbsp; / &nbsp; Control proteins only</div><h2>From a measured triangle to an atlas</h2>
- <p>We can now ask how finely the geometry distinguishes one control from another. Each of the 27 proteins contributes one triangle to this comparison.</p>
+ <p>A reviewer looking at repeated matches would want to know how stable small differences are. We can test that question on 27 controls with comparable triangles. We keep this panel separate from the 57 environmental nominations.</p>
  <p>Start with site 24 of P00776. Measure the sides of its triangle and give each length an axis. A dot then describes the triangle’s dimensions. Its position tells us nothing about where the enzyme is in a cell.</p>
- <p>Each link leads to a neighbor by the root mean square difference between corresponding lengths. Two nearby sites can still do different chemistry.</p>
+ <p>Each link compares corresponding lengths. A point represents the atoms chosen by the search, even where a position differs from an annotation. For Q9D6X6 this means <a href="#annotation">Asp245</a>.</p>
  <div class="actions"><a class="go" href="#atlas">Start at the molecule ↓</a><button id="repeatV">Would the same site stay closest in a repeat?</button></div>
- <small><a href="#stability">See repeat rankings</a>. We have repeat comparisons for 26 of the 27 controls. These comparisons keep residue identities fixed and do not rerun site detection.</small></section>
+ <small><a href="#stability">See repeat rankings</a>. The original comparison fixed 26 controls before the last prediction arrived. Adding that record gives a separate check on all 27. Both comparisons keep the selected atoms fixed.</small></section>

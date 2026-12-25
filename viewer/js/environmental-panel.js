@@ -10,7 +10,7 @@ function syncGap6(){
  let n=gapCounts(subset,7167)[0],v=chosen6();
  $('cross6').textContent=filter6===0?'Choose a group to compare its scores with the same 49 references. Subgroups use the completed queue.':n+' of '+subset.length+' below 0.7167. '+(subset.some(r=>r[0]===v.id)?'Selected in the landscape · '+v.id+' · '+pc6(v.q):'Your selected protein lies outside this group.');
  document.querySelector('.gapLede b').textContent=(100*n/subset.length).toFixed(1)+'%';
- $('gapBase6').textContent='of '+[num(subset.length)+' environmental models','229 models with matches','57 nominations'][filter6]+' fall below 0.7167, the lowest average among 49 known enzymes.';
+ $('gapBase6').textContent='of '+[num(subset.length)+' environmental models','229 models with matches','57 nominations'][filter6]+' fall below 0.7167, the lowest average among 49 modeled controls.';
 }
 function setGroup6(k){if(k&&epochV!==4)changeEpoch(4);filter6=k;syncGap6();gapPct=1;cancelAnimationFrame(gapFrame);updateGap()}
 function curve6(c,x,y,X,Y,col,opacity,width=1){
@@ -124,15 +124,15 @@ function choose6(i,reset=true){
  if(reset){site6=0;view6=I}
  $('motif6').innerHTML=v.calls.map(([k,e],j)=>'<option value="'+j+'">Site '+k+' · Entry '+e+'</option>').join('');$('motif6').value=site6;
  $('counts6').innerHTML='Queue '+v.slot+' · mean '+pc6(v.q)+'<br>'+v.calls.length+' '+(v.calls.length===1?'match':'matches')+' · '+v.sets+' residue '+(v.sets===1?'set':'sets');
- $('track6').innerHTML='<strong>'+v.id+' · '+pc6(v.q)+'</strong>　'+(nom6(v)?'Nominated for review':'Set aside by sequence evidence')+'<br>UniRef50 · '+(v.u||'No hit')+'　 /　 Pfam · '+(v.p||'No hit')+'<br>Foldseek · '+(v.g?'Cluster '+v.g+' · E = '+sample.evals[selected6]:'No hit')+'　 /　 NR · Skipped';
+ $('track6').innerHTML='<strong>'+v.id+' · '+pc6(v.q)+'</strong>　'+(nom6(v)?'Nominated for review':'Set aside by sequence evidence')+'<br>UniRef50 · '+(v.u||'No hit')+'　 /　 Pfam · '+(v.p||'No hit')+'<br>Foldseek · '+(v.g?'Cluster '+v.g+' · E = '+sample.evals[selected6] :'No row')+'　 /　 NR · Skipped';
  for(let k of ['rays6','flow6'])$(k).setAttribute('aria-description',$('track6').innerText);
- field6();flow6();detail6();syncGap6();updateGap();report61()
+ field6();flow6();detail6();syncGap6();updateGap();report61();render7()
 }
 function initSix(){
- for(let a of all('[data-to6]'))a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();let el=$(a.dataset.to6);el.scrollIntoView({block:'center'});el.focus({preventScroll:true})});
+ for(let a of all('[data-to6]'))a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();let el=$(a.dataset.to6);expose7(el);el.scrollIntoView({block:'center'});el.focus({preventScroll:true})});
  let opts=observed.map((v,i)=>'<option value="'+i+'">'+v.id+'</option>').join('');
  for(let k of ['pick6','trace6']){$(k).innerHTML=opts;$(k).onchange=e=>choose6(+e.target.value)}
- $('motif6').onchange=e=>{site6=+e.target.value;view6=I;detail6()};
+ $('motif6').onchange=e=>{site6=+e.target.value;view6=I;detail6();render7()};
  listen('[data-move6]',b=>choose6(selected6+Number(b.dataset.move6)));
  listen('[data-group6]',b=>setGroup6(+b.dataset.group6));
  listen('[data-lens6]',b=>{mode6=+b.dataset.lens6;listenState('[data-lens6]',mode6,'lens6');$('raysKey').textContent=['Each stem carries one dot per template match.','Repeated sets of positions now count once per protein.','159 matches on 31 proteins have a second algorithm’s support.'][mode6];field6()});

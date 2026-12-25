@@ -1,8 +1,67 @@
 # Reading the evidence
 
-**Study cut** · 24 December 2026 at 08:12:20 UTC−5. The underlying pilot outputs were checked again against the archive between 09:23 and 09:28 UTC−5. This is a frozen analysis. No new prediction or search was run for this edition.
+**Study cut** · 24 December 2026 at 08:12:20 UTC−5. The underlying pilot outputs were checked again against the archive on 25 December 2026 at 08:26 UTC−5. This is a frozen analysis. No new prediction or search was run for this edition.
 
-## One nomination out of 57
+## Start with a decision, then count the evidence
+
+A team with one experimental place available needs to know when two apparent reasons to choose a protein depend on the same observation. The 57 nominations are the 57 proteins with an accepted local template match and no reported hit in either completed sequence search. The **three comparisons below use this same selected group**. They were devised after the screen and had no influence on the nominations.
+
+### A low chain average can conceal higher local scores
+
+[The Hidden Confidence Gap](https://jaygut.github.io/umbra-dark-geometry/#hidden-confidence) compares the stored chain mean of residue pLDDT scores on a 0–1 scale with a separate per-atom output. The coordinate exporter scales the atom scores by 100 and writes them in the B-factor field. These are confidence estimates from the same prediction. They cannot measure the error of a particular distance or establish catalysis.
+
+Of 49 modeled controls the lowest stored chain mean was 0.7167. Among the 4,992 environmental models, 3,200 fell strictly below it and two equaled it. Of 229 models with matches, 115 fell below it. Of the 57 nominations, 48 fell below it. Only these last **48 proteins** enter the table.
+
+For each match take the lowest score over all selected atoms. For each protein take the highest of those minima to test “at least one” and the lowest to test “every.” Compare each value to the inclusive guide before rounding for display. Each protein counts once per column.
+
+| Per-atom guide | At least one match | Every match |
+| --- | ---: | ---: |
+| ≥70/100 | 24 of 48 | 21 of 48 |
+| ≥80/100 | 7 of 48 | 6 of 48 |
+| ≥90/100 | 2 of 48 | 1 of 48 |
+
+For 30 of the 48 proteins, only one match was available. The two rules necessarily agree for them. The three proteins that change at 70 are all among the eight with the most matches. This illustrates how the opportunity to qualify can vary across proteins. These cutoffs have no established operating characteristics.
+
+### Several templates can describe one set of atoms
+
+[The Illusion of Abundance](https://jaygut.github.io/umbra-dark-geometry/#abundance) regroups matches within a protein when the complete unordered set of chain identifiers and residue numbers agrees. We ignore the template and named atom in forming that key. Among 229 proteins, 858 matches reduce to 389 sets. In the nominated subset, 237 matches reduce to **90 sets on 57 proteins**. The top eight contributed 162 matches (68.4%). The eighth had 16 and the ninth had four. There was no tie at this boundary. Different sets can still share residues.
+
+[Follow MGYP1000218198](https://jaygut.github.io/umbra-dark-geometry/#repeated). Its 25 matches occupy six sets. Matches 211–225, from 15 templates drawn from 12 M-CSA entries, reuse exactly the same three atoms. This stronger equivalence was checked separately from the position grouping. His357 CG, Glu358 OE1 and His361 CG have scores of 93.46, 90.21 and 94.09 out of 100. The chain mean is 0.6660. Counting each match as an independent observation would exaggerate the evidence. The [sample review note](https://jaygut.github.io/umbra-dark-geometry/#review) shows what a reviewer could report.
+
+### Evidence can coincide without being independent
+
+[The Convergence of Evidence](https://jaygut.github.io/umbra-dark-geometry/#convergence) shows all eight combinations of three observations. Alignment means a reported Foldseek row with best E-value ≤0.001. Local overlap means EnzyMM and Folddisco shared at least two residue positions in a match on the protein. Chain means a stored average ≥0.7167. Each row counts a mutually exclusive combination, and the columns describe overlapping groups.
+
+| Alignment | Local overlap | Chain | Nominations |
+| --- | --- | --- | ---: |
+| Yes | Yes | Yes | 2 |
+| Yes | Yes | No | 0 |
+| Yes | No | Yes | 1 |
+| Yes | No | No | 6 |
+| No | Yes | Yes | 0 |
+| No | Yes | No | 1 |
+| No | No | Yes | 6 |
+| No | No | No | 41 |
+| **9 total** | **3 total** | **9 total** | **57** |
+
+The group of 41 includes one query with no reported row. Its E-value is missing. Of 237 matches, five on three proteins had local overlap. For MGYP10053167880 the two detectors shared positions but referred to M-CSA entries 384 and 192. Both methods draw on M-CSA, so errors may be correlated. Structural alignments may cover only part of the chain. The available summaries do not establish that the selected atoms align. Overlap among these conditions cannot validate a ranking or a molecular function.
+
+## An audit of the control panel
+
+The 104 representatives were selected for an active-site feature in a reviewed record and a family annotation. The labels summarize available annotations. For example, the [Q6IE06 record](https://rest.uniprot.org/uniprotkb/Q6IE06.txt) describes possible inactivity. Among 49 modeled controls, none of 130 canonical active-site features in the retained extract carried the manual experimental evidence code ECO:0000269. Other experimental evidence may exist.
+
+| Entry family | Representatives | Modeled | With a template match | Atlas |
+| --- | ---: | ---: | ---: | ---: |
+| Trypsin, PF00089 | 79 | 39 | 27 | 27 |
+| Carboxylesterase, PF00135 | 25 | 10 | 8 | 0 |
+
+The search reported 94 matches on 35 controls. A recovery required at least one accepted match. It did not require a particular position. Pooling positions across matches covered all listed positions in 34 of these 35 proteins. Seven had fewer than three annotations. Of 28 with three annotations, 27 had all three covered.
+
+The [Q9D6X6 comparison](https://jaygut.github.io/umbra-dark-geometry/#annotation) makes the difference visible. The search measured from His174 CG to Asp245 OD1, a gap of 71 steps and a separation of 3.8177 Å. [UniProt](https://rest.uniprot.org/uniprotkb/Q9D6X6.txt) assigns Asp239 by a PROSITE sequence rule. Its OD1 lies 14.9231 Å from His174 CG in the same prediction. Neither observation resolves the chemistry. The atlas preserves the detected Asp245, including in its repeat comparisons.
+
+All 27 atlas proteins had PF00089 at entry. [Q03424](https://rest.uniprot.org/uniprotkb/Q03424.txt) has multiple domains and later returned a different top profile. Q6IE06 used a different template. C1IBY0 was absent at the original repeat comparison. These exceptions define three different subsets of 26.
+
+## One nomination out of 57 without a structural return
 
 [![The predicted backbone of MGYP100071022. The highlighted local match occurs near the beginning of the chain.](../media/nomination.jpg)](https://jaygut.github.io/umbra-dark-geometry/#exception)
 
@@ -21,7 +80,7 @@ On the stored 0–1 scale, the predicted chain mean was **0.4495**. The lowest o
 | Environmental models | 4,992 | 797 | 1 | 798 |
 | With an accepted local match | 229 | 10 | 1 | 11 |
 | Nominated for review | 57 | 9 | 1 | 10 |
-| Separate modeled positive controls | 49 | 0 | 0 | Outside panel |
+| Separate modeled controls | 49 | 0 | 0 | Outside panel |
 
 The first three rows overlap. Each tie count of one refers to the model itself. Overall, 3,200 of 4,992 environmental models scored below the reference minimum. That proportion rises to 48 of 57 among nominations. The hydrolase controls are selected examples. Their observed minimum is a descriptive landmark and was never used to decide eligibility.
 
@@ -61,9 +120,9 @@ Every nomination below the case score had an alignment. None met the illustrativ
 
 The environmental pilot included 4,992 proteins and 54 reused controls. Only the environmental rows contribute to the pilot proportions. The five dated observations are overlapping prefixes of a single queue. Earlier checkpoints are reconstructed by joining the corresponding queue IDs to the completed table.
 
-A separate positive panel started with 104 proteins. Selection left 49 with predictions. Thirty-five had accepted sites, giving **35/104** end to end and **35/49** conditional on reaching prediction. All 35 had sequence evidence and the novelty screen nominated none. Without appropriate negatives and measured environmental outcomes, the study cannot estimate precision.
+A separate panel started with 104 annotated controls. Selection left 49 with predictions. Thirty-five had accepted sites, giving **35/104** end to end and **35/49** conditional on reaching prediction. All 35 had sequence evidence and the novelty screen nominated none. Without appropriate negatives and measured environmental outcomes, the study cannot estimate precision.
 
-The control atlas uses a further subset of 27 comparable sites. The original matched comparison fixes 26 proteins before switching predictions. A later observation makes a separate 27-protein comparison possible. The reader preserves the original cohort so an eligibility change cannot silently masquerade as a prediction effect.
+The control atlas uses a further subset of 27 comparable sites. The original matched comparison fixes 26 proteins before switching predictions. A later observation makes a separate 27-protein comparison possible. The reader keeps the original cohort fixed between predictions. Removing C1IBY0 alone changed two nearest neighbors at the reference coordinates.
 
 ## A decision under uncertainty
 

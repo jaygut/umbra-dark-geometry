@@ -1,8 +1,8 @@
 <section id="exception" data-label="The single nomination">
 <div class="tag">Environmental pilot &nbsp; / &nbsp; MGYP100071022 <button class="note" data-ev="exception">Evidence ↗</button></div>
 <div class="oneIntro"><h2>Three sulfur atoms in an uncertain model</h2>
-<p>Of the 57 nominations, only this one had no reported structural alignment. It also sits well below every control on the confidence scale.</p></div>
-<div id="caseStrip"><div><strong>0.4495</strong><div>Mean pLDDT · rank 10 of 57</div><small>9 lower &nbsp; / &nbsp; 47 higher</small></div>
+<p class="depth">Of the 57 nominations, only this one had no reported structural alignment. At 0.4495 its chain mean is below every control. The three sulfur scores range from 43.69 to 46.30 out of 100.</p></div>
+<p class="thread onlyShort">The sole nomination without an alignment has low sulfur scores. A partial zinc-binding pattern cannot establish novelty.</p><div id="caseStrip"><div><strong>0.4495</strong><div>Mean pLDDT · rank 10 of 57</div><small>9 lower &nbsp; / &nbsp; 47 higher</small></div>
 <canvas id="rankCase" class="screen" role="img" aria-label="Chain-mean pLDDT from zero to one. The nominated protein at 0.4495 falls below the lowest of the 49 controls, 0.7167."></canvas>
 <div class="print">Of 4,992 environmental scores, 797 were lower. Among the 229 with a local match, 10 were lower. The reference minimum was 0.7167.</div></div>
 <div id="specimen" class="screen">
@@ -26,7 +26,7 @@
 <div><h3>What the match covers</h3>
 <p>The template comes from an enzyme that modifies RNA. Three cysteines and a histidine hold zinc in place. The match covers only the cysteines. It leaves out the histidine and the residues that carry out the reaction. <span class="citeIV"><a href="#ref-ZN">[ZN]</a></span></p></div>
 <div><h3>What a chemist could decide</h3>
-<p>The missing alignment is compatible with an unfamiliar structure. An inaccurate model or a gap in the search could give the same result. We would keep this case open for review. Nothing here demonstrates a new fold, zinc binding or a new reaction.</p></div>
+<p>An unfamiliar structure, an inaccurate model and a gap in the search could all leave us without an alignment. The three scores give us little reason to trust this particular resemblance. We cannot infer zinc binding, a new fold or a new reaction.</p></div>
 </div>
 <details id="caseFile"><summary>Inspect the evidence for MGYP100071022</summary>
 <p>The retained query file matches the archived model byte for byte. Foldseek completed and its output contains no row for this accession. There is no alignment score to interpret. Of all 229 environmental queries, only one other had no Foldseek row. It had both a sequence hit and a family hit, so it never joined the 57. No hit was recorded by MMseqs2 against UniRef50 or by PyHMMER against Pfam-A. NR was skipped. There is no linked biome, contig or activity measurement here.</p>
@@ -36,11 +36,11 @@
 <tr><td>Cys5 sulfur</td><td>46.30 / 100</td></tr><tr><td>Cys7 sulfur</td><td>44.91 / 100</td></tr><tr><td>Cys10 sulfur</td><td>43.69 / 100</td></tr></tbody></table>
 <small>The chain mean uses residue scores. The three local numbers are separate per-atom outputs. The predicted TM score describes the model’s overall topology and is distinct from a search alignment score.</small></div>
 <div><h3>Positions below 0.4495</h3><table><thead><tr><th>Group</th><th>Lower scores</th></tr></thead><tbody><tr><td>Environmental</td><td>797 / 4,992</td></tr><tr><td>With a match</td><td>10 / 229</td></tr><tr><td>Nominated</td><td>9 / 57</td></tr><tr><td>Reference</td><td>0 / 49</td></tr></tbody></table>
-<small>Ranks run from lowest to highest. No other environmental record tied this score. The three environmental groups overlap. The reference panel consists of selected hydrolases, a different enzyme class from the template here.</small></div></div>
+<small>Ranks run from lowest to highest. No other environmental record tied this score. The three environmental groups overlap. The controls were selected for annotations in two hydrolase families. The reference for these cysteines is from another enzyme class.</small></div></div>
 <p>Two other environmental proteins matched exactly this template. Each had a UniRef50 hit and a returned Foldseek alignment. One additional protein matched a different, four-position template from entry 881 and is excluded from this comparison.</p>
 <div class="caseList61" tabindex="0" role="region" aria-label="Same-template comparisons"><table><thead><tr><th>Model</th><th>Cysteines</th><th>Fit (Å)</th><th>Chain mean</th><th>Best Foldseek E-value</th></tr></thead><tbody><tr><td>MGYP100071022</td><td>5 · 7 · 10</td><td>0.25680</td><td>0.4495</td><td>No alignment</td></tr><tr><td>MGYP10010803572</td><td>132 · 134 · 137</td><td>0.19990</td><td>0.7558</td><td>0.303</td></tr><tr><td>MGYP10008833130</td><td>171 · 173 · 176</td><td>0.17412</td><td>0.8152</td><td>4.731 × 10⁻¹²</td></tr></tbody></table></div>
 <p>Any claim of a new fold would require a credible structure and broader comparisons. A novel reaction is a separate claim requiring experimental evidence. The current screen establishes neither.</p>
 <a href="#oneMethods">Read the analysis in Methods ↗</a>
 </details>
-<div class="actions screen"><button class="go" id="atGap">Locate 0.4495 in the Confidence Gap ↑</button><button id="atMatch">Inspect the recorded match ↑</button><a href="#outcome">Check the controls ↓</a></div>
+<div class="actions screen"><button data-example7="sulfur">See these scores among the 57 ↑</button><button class="go" id="atGap">Locate 0.4495 in the Confidence Gap ↑</button><button id="atMatch">Inspect the recorded match ↑</button><a href="#outcome">Check the controls ↓</a></div>
 </section>

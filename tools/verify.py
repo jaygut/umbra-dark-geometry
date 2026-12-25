@@ -9,11 +9,16 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import runpy
 import statistics
+from collections import Counter
 from html.parser import HTMLParser
 from itertools import combinations
+from pathlib import Path
 
-from build import ROOT, DEST, assemble
+# Use the sibling module even when Python omits the script directory (-I).
+_builder = runpy.run_path(str(Path(__file__).resolve().with_name("build.py")))
+ROOT, DEST, assemble = (_builder[name] for name in ("ROOT", "DEST", "assemble"))
 
 
 def check(ok: bool, detail: str) -> None:
@@ -65,6 +70,10 @@ def reader():
     parser.feed(markup)
     check(parser.targets <= parser.ids, f"missing anchors {parser.targets - parser.ids}")
     check(parser.figures == 5, "paper figure count")
+    scenes = {"hidden-confidence", "annotation", "abundance", "convergence", "review", "localMethods",
+              "setMethods", "overlapMethods", "repeated", "atlas", "decision", "exception"}
+    check(scenes <= parser.ids, "linked evidence views")
+    check(markup.count("data-label=") >= 23, "journey chapter inventory")
     check(not parser.resources and "connect-src 'none'" in parser.policy, "external dependency or missing policy")
     check(markup.count("Founder and Principal Scientist, ") == 1 and markup.count('<h2 id="creditTitle">Research collaborators</h2>') == 1, "credit scope")
     check(markup.count("MIT License") >= 2 and "SIL OPEN FONT LICENSE" in markup, "notices")
@@ -133,6 +142,7 @@ def pilot(panels, env):
     check(sensitivity([(r, e) for r, e in nominated if r["q"] < 4495]) == [9, 1, 0, 0], "scores below the case")
     print("PASS  229 proteins, 858 calls, 389 residue sets, 4,095 finite distances")
     print("PASS  MGYP100071022 ranks 798/4,992, 11/229, 10/57. Foldseek counts 56, 10, 9, 5")
+    interval_counts(nominated, case)
     trios = case["tri"]
     calls = {(v["id"], c[0]): c for v in records for c in v["calls"]}
     focal = calls[case["id"], 928]
@@ -150,10 +160,109 @@ def pilot(panels, env):
     print("PASS  Three cysteine triangles reconciled with the displayed site coordinates")
 
 
+def interval_counts(nominated, case):
+    """Separate the measurement, residue set and protein as units of analysis."""
+    scores = read("local-confidence")
+    landmark = min(v for _, v in read("confidence")["R"])
+    check({row["id"] for row, _ in nominated} == set(scores), "matched score coverage")
+    minima, distinct, shared, calls = {}, {}, {}, {}
+    observations, positions, atom_rows, worked = {}, set(), 0, []
+    support = []
+    for record, e in nominated:
+        key = record["id"]
+        table = scores[key]
+        chain_length = table["length"]
+        sites = record["calls"]
+        indices = {str(site[0]) for site in sites}
+        check(len(indices) == len(sites) and indices == set(table["scores"]), f"site indices for {key}")
+        check(len({site[4] for site in sites}) == len(sites), f"template identities for {key}")
+        check(set(table["second"]) == {str(site[0]) for site in sites if site[2] == 2}, f"detectors for {key}")
+        calls[key] = len(sites)
+        minima[key] = []
+        for site, entry, detectors, atoms, template in sites:
+            values = table["scores"][str(site)]
+            check(len(values) == len(atoms) > 0, f"atom count {key} {site}")
+            points = []
+            for (label, name, *xyz), value in zip(atoms, values):
+                amino, chain, number = label.split("_")
+                residue = (chain, int(number))
+                check(0 < residue[1] <= chain_length and 0 <= value <= 100, "position and score ranges")
+                check(residue not in points, f"duplicate position {key} {site}")
+                points.append(residue)
+                atom = (key, *residue, name)
+                obs = (amino, tuple(xyz), value)
+                check(observations.setdefault(atom, obs) == obs, "reused atom identity, coordinates and score")
+                atom_rows += 1
+            positions.add((key, tuple(sorted(points))))
+            minima[key].append(min(values))
+            if detectors == 2:
+                other, n = table["second"][str(site)]
+                check(2 <= n <= len(atoms), "number of shared residues")
+                support.append((key, site, entry, int(other[1:]), n))
+            if key == "MGYP1000218198" and 211 <= site <= 225:
+                worked.append((entry, tuple(sorted((a, b, c) for (a, b, *_), c in zip(atoms, values)))))
+        shared[key] = (e is not None and e <= .001, bool(table["second"]), record["q"] >= landmark)
+        if record["q"] < landmark:
+            distinct[key] = minima[key]
+
+    check((len(distinct), atom_rows, len(observations)) == (48, 814, 243), "atom denominators")
+    focus = scores[case["id"]]["scores"]["928"]
+    check(sorted(focus) == sorted(case["tri"][0]["sg"]), "sulfur confidence")
+    threshold_table = [[sum(f(v) >= t for v in distinct.values()) for f in (max, min)] for t in (70, 80, 90)]
+    check(threshold_table == [[24, 21], [7, 6], [2, 1]], "any versus every match")
+    check(sum(len(v) == 1 for v in distinct.values()) == 30, "single matches below the minimum")
+    check((sum(calls.values()), len(positions), len(calls)) == (237, 90, 57), "units of evidence")
+    ordered = sorted(calls, key=calls.get, reverse=True)
+    top = ordered[:8]
+    check(calls[top[-1]] > calls[ordered[8]], "unambiguous eighth place")
+    check(sum(calls[k] for k in top) == 162 and round(100 * 162 / 237, 1) == 68.4, "concentration")
+    changes = {k for k, v in distinct.items() if min(v) < 70 <= max(v)}
+    check(len(changes) == 3 and changes.issubset(top), "sensitivity to multiple matches")
+    check(len(worked) == 15 and len({entry for entry, _ in worked}) == 12, "worked example")
+    check(len({points for _, points in worked}) == 1, "identical three atoms in the worked example")
+    check([(tag, name) for tag, name, score in worked[0][1]] ==
+          [("GLU_A_358", "OE1"), ("HIS_A_357", "CG"), ("HIS_A_361", "CG")], "atom choices")
+    check(sum(x >= 70 for x in minima["MGYP1000218198"]) == 24, "worked example scores")
+    check(len(support) == 5 and len({row[0] for row in support}) == 3, "local overlap")
+    check(sorted(x[1:] for x in support if x[2] != x[3]) ==
+          [(509, 384, 192, 2), (510, 384, 192, 2)], "different reference annotations")
+    counts = Counter(4 * a + 2 * b + c for a, b, c in shared.values())
+    check([counts[i] for i in range(8)] == [41, 6, 1, 0, 6, 1, 0, 2], "exclusive combinations")
+    check([sum(col) for col in zip(*shared.values())] == [9, 3, 9], "overlapping totals")
+    print("PASS  814 selected atom rows, 243 unique named atoms, any/every counts 24/21, 7/6, 2/1")
+    print("PASS  237 matches, 90 position sets on 57 proteins, 162 matches from eight proteins")
+    print("PASS  All eight combinations, 9 alignment, 3 local, 9 chain, 2 shared by all three")
+
+
+def annotations(panels):
+    """Compare the recorded triangle with the annotated positions, without changing ranks."""
+    data = read("control-annotations")
+    sites, annotations = panels["sites"], data["annotation"]
+    check(set(sites) == set(annotations), "control annotation coverage")
+    full = [k for k in sites if len(annotations[k]) == 3]
+    check(len(full) == 24 and {k for k in full if sorted(sites[k]["pos"]) != annotations[k]} == {"Q9D6X6"},
+          "one position disagreement in 24 annotated triples")
+    check({k for k in sites if len(annotations[k]) == 2} == {"P39790", "P76176", "Q6IE06"},
+          "three partial annotations")
+    hits = read("comparisons")["hits"]
+    check(data["panel"]["atlas"] == [27, 0] and {k for k in sites if hits[k]["pfam"] != "Trypsin"} == {"Q03424"},
+          "source family counts versus later top profile")
+    check({k for k in sites if sites[k]["entry"] != 387} == {"Q6IE06"}, "template subset")
+    site = sites["Q9D6X6"]
+    alternate = data["otherAsp"]
+    check(site["pos"] == [174, 245, 315] and annotations["Q9D6X6"] == [174, 239, 315], "position check")
+    check(alternate["atom"] == "OD1" and alternate["position"] == 239, "alternate landmark")
+    h, d, _ = site["xyz"][0]
+    check(round(math.dist(h[:3], d[:3]), 4) == 3.8177, "detector ruler")
+    check(round(math.dist(h[:3], alternate["xyz"]), 4) == 14.9231, "annotation ruler")
+    print("PASS  27 atlas records, Q9D6X6 His174 to Asp245 and Asp239 at 3.8177 and 14.9231 Å")
+
+
+
 def atlas(panels):
     s = panels["sites"]
     common = panels["common"]
-    check(panels["control"][0] == 104 and len(panels["folded"]) == 49, "positive-control denominators")
+    check(panels["control"][0] == 104 and len(panels["folded"]) == 49, "control denominators")
     check(sum(bool(v[2]) for v in panels["folded"].values()) == 35, "site recovery")
     check(sum(v[2] for v in panels["folded"].values()) == 94, "control calls")
     check(len(s) == 27 and set(s) - set(common) == {"C1IBY0"} and len(common) == 26, "matched controls")
@@ -211,4 +320,5 @@ if __name__ == "__main__":
     panels = read("panels")
     pilot(panels, confidence(panels))
     atlas(panels)
+    annotations(panels)
     print("All checks passed. These are consistency checks on released data, not biological validation.")
