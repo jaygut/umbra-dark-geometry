@@ -22,13 +22,12 @@ function switchMode(mode,id=null){
  if(back){manualTurn=true;scrollTo(0,saved.y)}else if(id&&$(id))$(id).scrollIntoView();else scrollTo(0,0);
  if(route!=='paper'){redraw();if(guide===0)scaleSlide(timesV[introV])}track()
 }
-function jump(id){
+function jump(id){return follow8(id,()=>jumpRaw8(id))}
+function jumpRaw8(id){
  const earlier={'hidden-confidence-gap':'hidden-confidence','illusion-of-abundance':'abundance','convergence-of-evidence':'convergence'};if(Object.hasOwn(earlier,id))id=earlier[id];
- if(id==='repeated'){if(route==='paper')switchMode('full');closeDialogs();document.querySelector('#abundance [data-example7=many]').click();return}
- if($(id))expose7($(id));
- if(id==='match-case'){if(route==='paper')switchMode('full');closeDialogs();$('atMatch').click();return}
- if(id==='confidence-case'){if(route==='paper')switchMode('full');closeDialogs();$('atGap').click();return}
- if(id==='decision'){$('brief').click();return}
+ if(id==='decision'){document.body.classList.remove('visitAtlas');switchMode('short','opening');return}
+ if($(id)){expose7($(id));let branch=$(id).parentElement?.closest('details');while(branch){branch.open=true;branch=branch.parentElement?.closest('details')}}
+ if(id==='confidence-case'){if(route!=='full')switchMode('full');closeDialogs();$('atGap').click();return}
  if(['map','mapbody','atlas'].includes(id)){atlasJump();if(!seenAtlas){seenAtlas=true;guided(0)}else if(guide===0)scaleSlide(timesV[introV]);return}
  if(id==='credits'){closeDialogs();$('credits').scrollIntoView();return}
  
@@ -39,8 +38,6 @@ function jump(id){
  if(paper||route==='paper')switchMode(paper?'paper':'full',id);
  else{closeDialogs();if(!$(id).offsetWidth){route='full';updateMode();redraw()}$(id).scrollIntoView();track()}
 }
-function jumpHash(){let id=location.hash.slice(1);if(id)jump(id)}
-addEventListener('hashchange',jumpHash);
 function evidence(index){
  closeDialogs();let k=typeof index==='number'?index:stageIndex;
  $('tracker').innerHTML='<div class="micro">'+tag(k)+' · '+paths[k][0]+'</div><p><b>P00776</b> · control<br>'+paths[k][1]+'</p><p><b>'+E+'</b> · pilot<br>'+paths[k][2]+'</p>';
@@ -110,6 +107,12 @@ function track(){
  let vis=shortList(),i=Math.max(0,vis.findLastIndex(v=>v.getBoundingClientRect().top<=h*.38));
  current=vis[i].id;$('where').textContent=String(i+1).padStart(2,'0')+' / '+(innerWidth<580?vis.length:vis[i].dataset.label);
  $('prev').href='#'+vis[Math.max(0,i-1)].id;$('next').href='#'+vis[(i+1)%vis.length].id;
+ if(current==='opening'){
+  const a=$('principles').getBoundingClientRect().top,b=$('example').getBoundingClientRect().top;
+  if(b<=h*.38)$('prev').href='#principles';
+  else if(a<=h*.38){$('prev').href='#opening';$('next').href='#example'}
+  else $('next').href='#principles';
+ }
  stageIndex=Math.max(0,steps.findLastIndex(v=>v.offsetWidth&&v.getBoundingClientRect().top<h*.5));
  let winner=null,best=0;
  for(let slot of slots()){
@@ -140,8 +143,15 @@ function den(n){
 document.addEventListener('click',e=>{
  let b=e.target.closest('button,a');if(!b)return;
  let d=b.dataset,a=b.getAttribute('href');
- if(b.id==='exRecord'){guided(-1);scenario(1)};if(a&&a.startsWith('#')){e.preventDefault();jump(a.slice(1));return}
- if('paper' in d||'return' in d){switchMode(route==='paper'?'back':'paper');return}
+ if(a&&a.startsWith('#')){
+  e.preventDefault();const id=a.slice(1);
+  follow8(id,()=>{if(b.id==='exRecord'){guided(-1);scenario(1)}if('journey8'in d)switchMode('full','opening');else jumpRaw8(id)});
+  return
+ }
+ if('paper' in d||'return' in d){
+  const exit=route==='paper',target=exit?(saved?.anchor?.slice(1)||'opening'):'paper';
+  follow8(target,()=>switchMode(exit?'back':'paper'),exit);return
+ }
  if('print' in d){closeDialogs();window.print()}
  if('ev'in d)evidence(isNaN(+d.ev)?d.ev:+d.ev);
  if(d.zoom||'reset'in d){activate(b.closest('.object').querySelector('.slot'));if(d.zoom){mag=Math.max(.5,Math.min(4,mag*+d.zoom));invalidate()}else resetView()}
@@ -152,8 +162,8 @@ document.addEventListener('click',e=>{
  if(d.side){focusMode='cut';side=side===+d.side?-1:+d.side;resetView();model();$('lab').scrollIntoView({block:'center'})}
 });
 $('sequence').onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();let step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-Math.round($('sequence').clientWidth/e.target.offsetWidth),ArrowDown:Math.round($('sequence').clientWidth/e.target.offsetWidth)}[e.key];all('.res')[Math.max(0,Math.min(296,selection+step))].focus();document.activeElement.click()};
-$('journey').onclick=()=>switchMode('full',route==='short'?current:'opening');
-$('brief').onclick=()=>{document.body.classList.remove('visitAtlas');switchMode('short','opening')};
+$('journey').onclick=()=>{const dest=route==='short'?current:'opening';follow8(dest,()=>switchMode('full',dest))};
+$('brief').onclick=()=>jump('decision');
 $('jump').onclick=()=>$('chapters').showModal();
 $('evidence').onclick=()=>evidence(['hidden-confidence','abundance','convergence'].includes(current)?'nominees':current==='exception'?'exception':['confidence','landscape','frontier'].includes(current)?'pilot':current==='map'?'atlas':current==='outcome'?'results':['case','test','return'].includes(current)?'business':stageIndex);
 $('motion').onclick=()=>{paused=!paused;manualTurn=false;updateMotion();closeDialogs();track()};
@@ -183,5 +193,30 @@ addEventListener('afterprint',()=>{showMirror(mirrorBefore);all('.license').forE
 addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(track)}},{passive:true});
 addEventListener('resize',()=>{track();redraw()});
 $('catalog').innerHTML=Array.from({length:Math.ceil(data.env[0]/10000)},(_,i)=>'<i style="width:'+Math.min(100,(data.env[0]-i*10000)/100)+'%"></i>').join('');
-initSix();init61();slots().forEach(hookSlot);setupThird();initIV();initGap();init7();initV();stream();updateCA();stability();scaleSlide(1);updateMotion();model();showQueue();den(104);refreshAtlas();redraw();track();jumpHash();
-document.fonts.ready.then(()=>{redraw();track();jumpHash()})
+initSix();init61();slots().forEach(hookSlot);setupThird();initIV();initGap();init7();initEvidence8();initV();stream();updateCA();stability();scaleSlide(1);updateMotion();model();showQueue();den(104);refreshAtlas();redraw();track();begin8();
+// A printed route has its own bibliography and only a subset of the screen destinations.
+// Keep references local. Labels for figures in the separate paper stay readable in plain text.
+{
+ const originalLinks = new Map();
+ const printed = new Map([
+  ['pilot-example','opening'],['inside','hinge'],['queue','path'],['scales','path'],['fig1','path']
+ ]);
+ addEventListener('beforeprint',()=>{
+  if(route==='paper'||originalLinks.size)return;
+  for(const link of all('#story a[href^="#"]')){
+   const target=link.getAttribute('href').slice(1);
+   let to=printed.get(target);
+   if(target.startsWith('ref-'))to='printRef-'+target.slice(4);
+   else if(/^s\d\d$/.test(target))to=link.closest('#path')?'':'path';
+   else if(!to&&/^fig\d+$/.test(target))to='';
+   if(to===undefined)continue;
+   originalLinks.set(link,'#'+target);
+   if(to&&$(to)&&!(route==='short'&&['path','hinge'].includes(to)))link.setAttribute('href','#'+to);
+   else link.removeAttribute('href');
+  }
+ });
+ addEventListener('afterprint',()=>{
+  for(const [link,href] of originalLinks)link.setAttribute('href',href);
+  originalLinks.clear();
+ });
+}

@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import re
 import runpy
 import statistics
 from collections import Counter
@@ -36,6 +37,10 @@ class Reader(HTMLParser):
         self.ids, self.targets = set(), set()
         self.resources, self.policy = [], ""
         self.figures = 0
+        self.in_link = False
+        self.link_text = ""
+        self.trace = {}
+        self.sliders = set()
         self.in_paper = False
 
     def handle_starttag(self, tag, attrs):
@@ -43,6 +48,15 @@ class Reader(HTMLParser):
         if "id" in a:
             check(a["id"] not in self.ids, f"duplicate ID {a['id']}")
             self.ids.add(a["id"])
+        if tag == "a":
+            check(not self.in_link, "nested link")
+            self.in_link, self.link_text = True, a.get("aria-label", "")
+        if tag == "input" and a.get("type") == "range":
+            self.sliders.add(a["id"])
+        if tag == "circle" and "data-seq8" in a:
+            k = int(a["data-seq8"])
+            check(k not in self.trace, f"repeated position {k}")
+            self.trace[k] = float(a["cx"]), float(a["cy"])
         if tag == "a" and a.get("href", "").startswith("#"):
             self.targets.add(a["href"][1:])
         if tag == "meta" and a.get("http-equiv") == "Content-Security-Policy":
@@ -54,7 +68,14 @@ class Reader(HTMLParser):
         if tag in ("iframe", "object", "link", "embed") or ("src" in a and not a["src"].startswith("data:")):
             self.resources.append(tag)
 
+    def handle_data(self, value):
+        if self.in_link:
+            self.link_text += value
+
     def handle_endtag(self, tag):
+        if tag == "a":
+            check(self.in_link and self.link_text.strip(), "empty or unbalanced link")
+            self.in_link = False
         if tag == "article":
             self.in_paper = False
 
@@ -70,6 +91,12 @@ def reader():
     parser.feed(markup)
     check(parser.targets <= parser.ids, f"missing anchors {parser.targets - parser.ids}")
     check(parser.figures == 5, "paper figure count")
+    check(not parser.in_link, "unclosed hyperlink")
+    check(markup.index('id="principles"') < markup.index('id="boundary8"') < markup.index('id="example"'),
+          "concept, first record and separate worked example")
+    check_trace(parser.trace)
+    check(parser.sliders == {"lamp", "chainPosition8", "offsetIV", "fold", "gLine",
+                             "transform", "angle", "slotIdx"}, "range controls")
     scenes = {"hidden-confidence", "annotation", "abundance", "convergence", "review", "localMethods",
               "setMethods", "overlapMethods", "repeated", "atlas", "decision", "exception"}
     check(scenes <= parser.ids, "linked evidence views")
@@ -78,6 +105,22 @@ def reader():
     check(markup.count("Founder and Principal Scientist, ") == 1 and markup.count('<h2 id="creditTitle">Research collaborators</h2>') == 1, "credit scope")
     check(markup.count("MIT License") >= 2 and "SIL OPEN FONT LICENSE" in markup, "notices")
     print(f"PASS  Reader, {len(hashes)} inputs, {parser.figures} paper figures, {len(parser.targets)} internal targets")
+
+
+def check_trace(trace):
+    """Reproject the archived alpha carbons. No site is assigned to the opening protein."""
+    model = read("panels")["models"]["MGYP100474093242"]
+    coords = model["ca"]
+    check(len(coords) == len(model["seq"]) == len(trace) == 226, "opening chain")
+    check([i for i, s in enumerate(model["seq"], 1) if s == "X"] == [76, 160, 190], "unknown identities")
+    ca, sa, cb, sb = math.cos(.48), math.sin(.48), math.cos(.54), math.sin(.54)
+    xy = [(ca*x + sa*y, cb*sa*x - cb*ca*y + sb*z) for x, y, z in coords]
+    x, y = zip(*xy)
+    scale = min(508/(max(x) - min(x)), 193/(max(y) - min(y)))
+    ox, oy = 278 - scale*(min(x) + max(x))/2, 118 - scale*(min(y) + max(y))/2
+    for i, (u, v) in enumerate(xy, 1):
+        check(math.dist(trace[i], (ox + scale*u, oy + scale*v)) <= .00708, f"projected position {i}")
+    print("PASS  Sequence and projected coordinates at 226 positions, including three unknown identities")
 
 
 def confidence(panels):
@@ -142,7 +185,9 @@ def pilot(panels, env):
     check(sensitivity([(r, e) for r, e in nominated if r["q"] < 4495]) == [9, 1, 0, 0], "scores below the case")
     print("PASS  229 proteins, 858 calls, 389 residue sets, 4,095 finite distances")
     print("PASS  MGYP100071022 ranks 798/4,992, 11/229, 10/57. Foldseek counts 56, 10, 9, 5")
+    check("MGYP10047409324" not in matched, "opening model has no accepted match")
     interval_counts(nominated, case)
+    distinct_evidence(nominated)
     trios = case["tri"]
     calls = {(v["id"], c[0]): c for v in records for c in v["calls"]}
     focal = calls[case["id"], 928]
@@ -158,6 +203,93 @@ def pilot(panels, env):
     check([round(x, 4) for x in trios[0]["lengths"]] == [3.0684, 3.3348, 3.5848], "sulfur distances")
     check([round(x, 2) for x in trios[0]["sg"]] == [46.30, 44.91, 43.69], "atom scores")
     print("PASS  Three cysteine triangles reconciled with the displayed site coordinates")
+
+
+def distinct_evidence(nominated):
+    """Recompute the sensitivity table independently of the interactive renderer.
+
+    Use stored values before rounding. Within one protein, exactly the same
+    set of chain and position pairs defines a group. Atom identity is checked
+    separately from that position key.
+    """
+    scores = read("local-confidence")
+    lower = min(q for _, q in read("confidence")["R"])
+    chain = {r["id"]: r["q"] for r, _ in nominated}
+    eligible = {p for p, q in chain.items() if q < lower}
+    all_ids = set(chain)
+    rows = {}
+    overlap = set()
+    for record, best in nominated:
+        key = record["id"]
+        export = scores[key]
+        if (best is not None and best <= .001 and export["second"] and chain[key] >= lower):
+            overlap.add(key)
+        for call, entry, count, atoms, template in record["calls"]:
+            positions = frozenset((label.split("_")[1], int(label.split("_")[2]))
+                                  for label, name, *xyz in atoms)
+            values = export["scores"][str(call)]
+            names = frozenset((label, name, *xyz, val) for (label, name, *xyz), val in zip(atoms, values))
+            check(len(positions) == len(values) == len(atoms) == len(names), "complete atom map")
+            check((key, call) not in rows, "unique match per protein and site")
+            rows[key, call] = (min(values), positions, names, entry, template)
+
+    def summarize(pool, guide):
+        base = {key: row for key, row in rows.items() if key[0] in pool}
+        include = {key: row for key, row in base.items() if row[0] >= guide}
+        sets = {(p, row[1]) for (p, i), row in include.items()}
+        any_ids = {p for p, i in include}
+        every_ids = pool - {p for p, i in base.keys() - include.keys()}
+        return (len(include), len(sets), len(any_ids), len(every_ids)), include
+
+    guides = [0, 70, 80, 90]
+    for pool, expected in [
+            (eligible, [(164, 69, 48, 48), (80, 31, 24, 21), (33, 12, 7, 6), (18, 4, 2, 1)]),
+            (all_ids, [(237, 90, 57, 57), (150, 49, 32, 27), (79, 25, 13, 9), (19, 5, 3, 1)])]:
+        check([summarize(pool, g)[0] for g in guides] == expected, "guide sensitivity")
+        print(f"PASS  {len(pool)} proteins · matches, sets, any, every at no guide / 70 / 80 / 90 · {expected}")
+
+    first, second = "MGYP1000218198", "MGYP10075410234"
+    _, high = summarize(eligible, 90)
+    _, wider = summarize(all_ids, 90)
+    check(set(high) == {(first, i) for i in range(211, 227)} | {(second, 668), (second, 669)},
+          "the 18 matches in the lower-mean group")
+    check(wider.keys() - high.keys() == {("MGYP10045545159", 567)}, "one additional match in all 57")
+    check({p for p, i in high}.isdisjoint(overlap) and overlap == {"MGYP10002674385", "MGYP10045545159"},
+          "disjoint pairs by construction")
+    check(sum(len(row[2]) for row in high.values()) == 56, "selected atom rows at 90")
+    check(len({(p, atom) for (p, i), row in high.items() for atom in row[2]}) == 8, "distinct named atoms at 90")
+    trio = [high[first, i] for i in range(211, 226)]
+    check(len({row[2] for row in trio}) == 1 and len({row[4] for row in trio}) == 15 and
+          len({row[3] for row in trio}) == 12, "template reuse and common predicted coordinates")
+    check(trio[0][2] < high[first, 226][2] and high[second, 669][2] < high[second, 668][2],
+          "the two nested sets on each protein")
+    atoms = {(label, atom): xyz for label, atom, *xyz, score in trio[0][2]}
+    left = atoms["HIS_A_357", "CG"]
+    top = atoms["GLU_A_358", "OE1"]
+    right = atoms["HIS_A_361", "CG"]
+    edges = (math.dist(left, top), math.dist(top, right), math.dist(left, right))
+    check([round(d, 4) for d in edges] == [4.4004, 5.8321, 5.9464], "worked triangle, angstroms")
+    verify_illustrations(edges)
+    print("PASS  15 templates, 12 entries, one triangle. The two pairs are disjoint by chain criteria.")
+
+
+def verify_illustrations(edges):
+    """Compare each drawn triangle to its own 1 Å bar and the unrounded coordinates."""
+    html = DEST.read_text(encoding="utf-8")
+    for fragment in ("example", "fixedReview8"):
+        svg = html.split(f'id="{fragment}"', 1)[-1].split("<svg", 1)[-1].split("</svg>", 1)[0]
+        check(svg.count('r="3.5"') == 15, f"template markers in {fragment}")
+        side = re.search(r'<path d="M([\d.]+) ([\d.]+) L([\d.]+) ([\d.]+) L([\d.]+) ([\d.]+) ?Z"', svg)
+        ruler = re.search(r'<path d="M[\d.]+ [\d.]+h([\d.]+)"', svg)
+        check(side and ruler and ">1 Å</text>" in svg, f"triangle and scale in {fragment}")
+        numbers = list(map(float, side.groups()))
+        a, b, c = zip(numbers[::2], numbers[1::2])
+        measured = (math.dist(x, y) / float(ruler[1]) for x, y in [(a, b), (b, c), (a, c)])
+        # Node and bar locations are rounded to 0.001 of an SVG coordinate.
+        check(max(abs(d - target) for d, target in zip(measured, edges)) < .0001,
+              f"drawn distances in {fragment}")
+    print("PASS  Opening example and review drawings match the same three distances and scale bars")
+
 
 
 def interval_counts(nominated, case):
@@ -321,4 +453,4 @@ if __name__ == "__main__":
     pilot(panels, confidence(panels))
     atlas(panels)
     annotations(panels)
-    print("All checks passed. These are consistency checks on released data, not biological validation.")
+    print("All checks passed. This verifies the released measurements. Biological validation remains open.")

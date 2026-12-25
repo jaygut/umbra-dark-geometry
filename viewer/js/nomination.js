@@ -206,7 +206,7 @@ function init61(){
   const process=b.dataset.purpose==='1';
   $('purpose').classList.toggle('industrial',process);
   all('[data-purpose]').forEach(a=>act(a,a===b));
-  $('aim61').textContent=process?'Proposed review · What do we know about performance on the intended reaction?':'Recorded decisions · Which matches lack an explanation in the sequence searches?'
+  $('aim61').textContent=process?'Proposed review · What do we know about performance on the intended reaction?':'Recorded screen · Which proteins with a match had no UniRef50 or Pfam-A hit?'
  });
  function resetCam(){set61(mode61,false)}
  c.onpointerdown=e=>{if(mode61===2)return;cancelAnimationFrame(anim61);focus61=mode61;drag=[e.clientX,e.clientY,spin61];c.setPointerCapture(e.pointerId)};
@@ -222,10 +222,10 @@ function init61(){
  listen('[data-view61]',b=>showModel(+b.dataset.view61));
  $('next61').onclick=()=>showModel((mode61+1)%3);
  listen('[data-elimit]',b=>{rule61=+b.dataset.elimit;report61()});
- $('atGap').onclick=()=>{choose6(noRowIndex);setGroup6(2);updateGap(4495);jump('gapLive');$('gapUnit').scrollIntoView({block:'start'});$('gLine').focus({preventScroll:true})};
- $('atMatch').onclick=()=>{choose6(noRowIndex);expose7($('match-case'));$('match-case').scrollIntoView({block:'start'});$('pick6').focus({preventScroll:true})};
- $('pinCase').onclick=()=>{choose6(noRowIndex);setGroup6(2);updateGap(4495)};
- $('followOne').onclick=()=>{choose6(noRowIndex);jump('exception')};
+ $('atGap').onclick=()=>{status7.sourceMode=route;status7.origin='';status7.pin=false;if(selected6!==noRowIndex)choose6(noRowIndex);setGroup6(2);updateGap(4495);nextPlane7('gapUnit','gLine')};
+ $('atMatch').onclick=()=>{status7.sourceMode=route;status7.origin='';if(selected6!==noRowIndex)choose6(noRowIndex);bridge7();nextPlane7('match-case','pick6')};
+ $('pinCase').onclick=()=>{if(selected6!==noRowIndex)choose6(noRowIndex);setGroup6(2);updateGap(4495)};
+ $('followOne').onclick=()=>{if(selected6!==noRowIndex)choose6(noRowIndex);jump('exception')};
  for(let [el,fn] of [['sieve',report61],['rankCase',scoreRail61],['foldOne',model61]])new ResizeObserver(fn).observe($(el));
  set61(0,false);scoreRail61();report61()
 }

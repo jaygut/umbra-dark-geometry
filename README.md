@@ -1,52 +1,68 @@
 # Umbra · Dark Geometry
 
-**A process chemist can test one more protein. What evidence would change the shortlist?**
+**Computational bioprospecting for industrial enzymes** &nbsp; · &nbsp; Research prototype &nbsp; · &nbsp; VIII
 
-[Open the interactive study](https://jaygut.github.io/umbra-dark-geometry/) · [Decision](https://jaygut.github.io/umbra-dark-geometry/#decision) · [Methods and preliminary results](https://jaygut.github.io/umbra-dark-geometry/#paper) · [Download the offline reader](https://github.com/jaygut/umbra-dark-geometry/releases/download/v7.0.0/Umbra.html)
+[Follow one protein](https://jaygut.github.io/umbra-dark-geometry/#opening) · [Decision for a partner](https://jaygut.github.io/umbra-dark-geometry/#decision) · [Control atlas](https://jaygut.github.io/umbra-dark-geometry/#atlas) · [Methods and preliminary results](https://jaygut.github.io/umbra-dark-geometry/#paper) · [Offline HTML](https://github.com/jaygut/umbra-dark-geometry/releases/download/v8.0.0/Umbra.html)
 
-[![The opening environmental protein, its predicted molecular surface and 226 positions. The search found no local match here.](media/opening.jpg)](https://jaygut.github.io/umbra-dark-geometry/)
+[![An environmental record with 226 positions and its predicted molecular surface. The geometric search found no accepted match on this model.](media/opening.jpg)](https://jaygut.github.io/umbra-dark-geometry/#opening)
 
-Umbra is a prototype for industrial enzyme discovery. It lets a scientist inspect why a protein appeared on a list, down to the atoms that matched a known site. In this study, **15 matches on one protein used the same three atoms**. A reviewer could examine that dependence before assigning a scarce experimental slot.
+## Which of nature’s molecular solutions are worth testing?
 
-Genomic and protein language models can help interpret sequences. Structure predictors supply coordinates. Our pilot used ESM C and ESMFold2.1. Umbra brings together local geometry, the confidence reported by the predictor and results from other searches. The question is whether that review improves decisions beyond a direct motif search or the team's current process.
+DNA from a microbial community can reveal far more proteins than a laboratory can test. An industrial chemist wants an enzyme that makes the right product fast enough under the conditions of a particular process. Umbra lets a reviewer trace a reported match back to the atoms behind it, then check whether other results add evidence or describe the same observation again.
 
-This repository contains the **open-source viewer and verification code** with an offline research example. The screen has no measured industrial outcomes.
+Evolution gives us a reason to look at small regions of a protein. Amino acids far apart along the chain can come together at an enzyme’s active site, where a reaction takes place. [Related enzymes can retain a chemical step](https://pubmed.ncbi.nlm.nih.gov/15581566/) even as the overall reaction changes. [Similar arrangements also recur across enzyme families](https://pubmed.ncbi.nlm.nih.gov/37652131/). A template records selected atoms at a known site. Resemblance alone cannot establish ancestry, convergence or activity.
 
-## Follow one record through three new views
+[![The same environmental model, its sequence and the projection of its backbone. The selected position is an unknown residue.](media/principles.jpg)](https://jaygut.github.io/umbra-dark-geometry/#principles)
 
-[![The same three positions account for 15 matches on MGYP1000218198. Across 57 proteins, 237 matches reduce to 90 sets.](media/repetition.jpg)](https://jaygut.github.io/umbra-dark-geometry/#repeated)
+### Where Umbra fits
 
-[Start at the 15 matches](https://jaygut.github.io/umbra-dark-geometry/#repeated). Use **See atom scores** and return to the full distribution. The selection follows you. Each row below uses the same completed pilot, with the counting unit shown explicitly.
+[Genome language models](https://doi.org/10.1038/s41586-026-10176-5) can interpret DNA in context. [Protein language models](https://pubmed.ncbi.nlm.nih.gov/39818825/) can connect sequences with structural features. Evo 2 and ESM3 illustrate the wider field. Neither ran in this study.
 
-| View | Observation | Interpretation |
+The pilot used ESM C representations to sample proteins and ESMFold2.1 to predict coordinates. [EnzyMM](https://www.ebi.ac.uk/thornton-srv/m-csa/enzymm-documentation/) already finds and displays local matches. Folddisco supplied overlapping positional evidence in some cases. Umbra brings the recorded measurements, reused positions, confidence scores and conflicting results together for review. Its incremental value over those tools is an open question.
+
+The long-term aim is to turn molecular diversity represented in environmental DNA into hypotheses an enzyme team can inspect. This retrospective example uses a selected sample of sequences. It measures neither ecological diversity nor the effect of habitat. It includes no validated ranking model or industrial assay outcomes.
+
+## Two records, two different answers
+
+The [opening protein](https://jaygut.github.io/umbra-dark-geometry/#principles), **MGYP10047409324**, has a predicted structure and no accepted geometric match. The screen stopped there. It never reached the subsequent sequence and structural searches.
+
+On a [different protein](https://jaygut.github.io/umbra-dark-geometry/#example), **MGYP1000218198**, 15 of 25 matches use the very same three atoms. Each template may suggest a different interpretation. A chemist could examine the triangle once and retain the alternatives in a [review note](https://jaygut.github.io/umbra-dark-geometry/#review).
+
+[![At an atom score guide of 90, eighteen matches connect to four sets of positions and two proteins. The fifteen matches on one triangle are visible on the left.](media/repetition.jpg)](https://jaygut.github.io/umbra-dark-geometry/#repeated)
+
+### Count the evidence three ways
+
+The [discovery screen](https://jaygut.github.io/umbra-dark-geometry/#landscape) found local matches on 229 of 4,992 environmental predictions. Neither UniRef50 nor Pfam-A returned a hit for [57 of those 229](https://jaygut.github.io/umbra-dark-geometry/#frontier). These were the nominations. NR was skipped. All three comparisons below are exploratory readings of this same pilot.
+
+| Interactive view | What the records show | What a reviewer should check |
 | --- | --- | --- |
-| [The Hidden Confidence Gap](https://jaygut.github.io/umbra-dark-geometry/#hidden-confidence) | Of 57 nominations, 48 fell below the lowest mean confidence of 49 modeled controls. In 24 of those 48, all selected atoms in at least one match scored ≥70/100. | A chain average can conceal stronger local scores. The comparison is sensitive to the guide and the number of opportunities to qualify. |
-| [The Illusion of Abundance](https://jaygut.github.io/umbra-dark-geometry/#abundance) | 237 matches reduce to 90 distinct position sets on 57 proteins. Eight proteins account for 162 matches. | Several templates can reuse the same coordinates. Even distinct sets may overlap. |
-| [The Convergence of Evidence](https://jaygut.github.io/umbra-dark-geometry/#convergence) | Nine proteins had a reported alignment E-value ≤0.001, three had local overlap between two detectors, and two met both conditions and the chain guide. | Methods can share evidence. An alignment may miss the local site. |
+| [The Hidden Confidence Gap](https://jaygut.github.io/umbra-dark-geometry/#hidden-confidence) | Of 57 nominations, 48 had a chain mean below 0.7167, the lowest among 49 modeled controls. In 24 of 48, at least one match had every selected atom at or above 70/100. | The answer depends on the guide, the number of matches and whether every match must qualify. A model score cannot measure error in a particular distance. |
+| [The Illusion of Abundance](https://jaygut.github.io/umbra-dark-geometry/#repeated) | At 90/100 in those same 48, **18 matches occupy four position sets on two proteins**. Across all 57 with no atom guide, the counts are 237, 90 and 57. | Change the unit while keeping the same observations. A single set can serve multiple templates, and distinct sets can overlap. |
+| [The Convergence of Evidence](https://jaygut.github.io/umbra-dark-geometry/#convergence) | Nine of 57 had a reported Foldseek E-value ≤0.001. Three had local overlap between two detectors. Two met both conditions and had chain mean ≥0.7167. | These two proteins must differ from the previous two because the chain criteria are opposite. The local methods share annotations. The alignment may miss the site. |
 
-All three comparisons are exploratory. A model score cannot establish distance accuracy, and a match does not demonstrate activity. [See definitions, sensitivities and the complete overlap table](notes/EVIDENCE.md).
+The [single nomination without a reported structural alignment](https://jaygut.github.io/umbra-dark-geometry/#exception) had a mean of 0.4495 and scores of 43.69–46.30/100 on the three selected sulfur atoms. A partial match and a missing return leave its function and novelty unresolved. [Inspect the counting rules and exact denominators](notes/EVIDENCE.md).
 
-## From a predicted fold to a testable claim
+### Challenge the measurement
 
-The [environmental pilot](https://jaygut.github.io/umbra-dark-geometry/#confidence) produced 4,992 predictions. [229 had local matches](https://jaygut.github.io/umbra-dark-geometry/#landscape). For [57 of those](https://jaygut.github.io/umbra-dark-geometry/#frontier), neither of two completed sequence searches returned a hit. The screen nominated those 57 for review. NR was skipped.
+[![A field of 27 control sites with a calibrated magnification of the dense group.](media/atlas.jpg)](https://jaygut.github.io/umbra-dark-geometry/#atlas)
 
-Only [MGYP100071022](https://jaygut.github.io/umbra-dark-geometry/#exception) had no reported Foldseek alignment among the 57. Its [chain mean of 0.4495](https://jaygut.github.io/umbra-dark-geometry/#confidence-case) ranked tenth from the bottom in that group. The match covers part of a zinc-binding pattern. Model uncertainty, search limitations and an unfamiliar structure could all explain a missing return. The evidence cannot distinguish them.
+In the separate [control atlas](https://jaygut.github.io/umbra-dark-geometry/#atlas), each point encodes three lengths. Changing [which aspartate is measured](https://jaygut.github.io/umbra-dark-geometry/#annotation) changes one separation from 3.8177 to 14.9231 Å in the same model. Holding positions fixed, just eight of 26 sites kept their nearest geometric neighbor across three predictions. The environmental pilot has no equivalent repeat estimate.
 
-[![The separate control atlas and linked magnified view of predicted site geometry.](media/atlas.jpg)](https://jaygut.github.io/umbra-dark-geometry/#atlas)
+## What could a partner commission?
 
-The [atlas](https://jaygut.github.io/umbra-dark-geometry/#atlas) uses 27 annotated controls, separate from the environmental sample. Each point encodes three lengths. A change in [which aspartate is measured](https://jaygut.github.io/umbra-dark-geometry/#annotation) changes one length from 3.8177 to 14.9231 Å in the same prediction. With positions fixed, just eight of 26 comparable sites retained their nearest geometric neighbor across three predictions.
+[![A direct search and a sample evidence review of the same protein, with a separate downloadable note for the live selection.](media/review.jpg)](https://jaygut.github.io/umbra-dark-geometry/#review)
 
-## What could an industrial team buy?
+A biocatalysis lead could start with one past shortlist and comparable measurements for the alternatives. A familiar enzyme family excluded by a novelty screen might suit an industrial process. The question is whether the review changes which proteins meet the partner’s rate and selectivity requirements at the same experimental capacity.
 
-[![A proposed blinded comparison and the measured example of 15 matches using one triangle.](media/review.jpg)](https://jaygut.github.io/umbra-dark-geometry/#review)
+The proposed first investment would cover permission checks, reproducible import of dated evidence and an [independent comparison](https://jaygut.github.io/umbra-dark-geometry/#comparison8). The partner would receive the actual historical list, a prespecified direct-search list, the same search with review, and a record of why choices changed. Keep outcomes and historical choices from the alternative reviewers until their lists are locked. If the available data require today’s tools, describe the exercise as a feasibility test.
 
-The proposed first service is an independent review of an existing shortlist. A process team would define one reaction, its success criteria and the number of places available. A reviewer would deliver three equal-capacity lists and the evidence for each change. [Inspect an example and save its review note](https://jaygut.github.io/umbra-dark-geometry/#review).
+Report substitutions, review effort and successful choices separately. Without outcomes for replacements only changes and effort can be assessed. If direct search does just as well for the same or less work, [stop there](https://jaygut.github.io/umbra-dark-geometry/#investment8). A repeatable software business would require evidence across independent partners and a separate test of demand. Stage timers cannot establish a return on investment.
 
-Compare current practice, direct motif search, and that same search with a review of redundancy, uncertainty and conflicting results. Secure use rights and freeze the decision rule before revealing outcomes. An unchanged list can still take less time to review. Only comparable outcomes for alternative choices can establish whether substitutions improve yield. [Compare the objectives](https://jaygut.github.io/umbra-dark-geometry/#purpose) or [read the proposed evaluation](https://jaygut.github.io/umbra-dark-geometry/#test). Demand, performance gains and unit economics remain unmeasured.
+[Discuss a suitable decision with Jay](https://jaygut.github.io/umbra-dark-geometry/#credits) using only the kind of decision and the testing constraint. Keep sequences, assay results and other confidential details private.
 
 ## Run and verify
 
-Save [Umbra.html](https://github.com/jaygut/umbra-dark-geometry/releases/download/v7.0.0/Umbra.html) and open it in a modern browser with JavaScript. The study, atlas, manuscript and fonts are embedded. The reader supports keyboard navigation, reduced motion, a WebGL fallback and printing by route. Following an external reference requires a connection.
+Save [Umbra.html](https://github.com/jaygut/umbra-dark-geometry/releases/download/v8.0.0/Umbra.html) and open it in a modern browser with JavaScript. The study, atlas, manuscript and fonts are embedded. The reader supports keyboard navigation, reduced motion, a WebGL fallback and printing by route. Following an external reference requires a connection.
 
 From a checkout at this version, Python 3.10 or later is sufficient. No package installation, account, model download or compute cluster is required.
 
@@ -57,10 +73,10 @@ python3 -B tools/verify.py
 
 To regenerate the single file after editing a local copy, run `python3 -B tools/build.py`. Verification compares against the published fingerprint.
 
-[Reader architecture](notes/READER.md) · [Verification record](notes/VERIFICATION.md) · [Release fingerprint](release.json) · [Reuse and attribution](NOTICE.md) · [Previous release](https://github.com/jaygut/umbra-dark-geometry/releases/tag/v6.1.0)
+[Reader architecture](notes/READER.md) · [Verification record](notes/VERIFICATION.md) · [Release fingerprint](release.json) · [Reuse and attribution](NOTICE.md) · [Previous release](https://github.com/jaygut/umbra-dark-geometry/releases/tag/v7.0.0)
 
 ## Scope and citation
 
 The [MIT License](LICENSE) applies only to the viewer and verification code. The research data, editorial content, figures, branding and scientific pipeline are outside that grant. Third-party materials retain their own terms. See [NOTICE.md](NOTICE.md) before reusing materials from the combined file.
 
-Suggested software citation — *Umbra · Dark Geometry*, public research edition [7.0.0](https://github.com/jaygut/umbra-dark-geometry/releases/tag/v7.0.0), 25 December 2026. Cite the original sources for the underlying biology. The embedded manuscript is a working draft.
+Suggested software citation — *Umbra · Dark Geometry*, public research edition [8.0.0](https://github.com/jaygut/umbra-dark-geometry/releases/tag/v8.0.0), 25 December 2026. Cite the original sources for the underlying biology. The embedded manuscript is a working draft.

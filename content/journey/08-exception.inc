@@ -1,8 +1,8 @@
-<section id="exception" data-label="The single nomination">
-<div class="tag">Environmental pilot &nbsp; / &nbsp; MGYP100071022 <button class="note" data-ev="exception">Evidence ↗</button></div>
+<section id="exception" data-label="The missing alignment">
+<div class="tag">Separate example &nbsp; / &nbsp; MGYP100071022 <button class="note" data-ev="exception">Evidence ↗</button></div>
 <div class="oneIntro"><h2>Three sulfur atoms in an uncertain model</h2>
-<p class="depth">Of the 57 nominations, only this one had no reported structural alignment. At 0.4495 its chain mean is below every control. The three sulfur scores range from 43.69 to 46.30 out of 100.</p></div>
-<p class="thread onlyShort">The sole nomination without an alignment has low sulfur scores. A partial zinc-binding pattern cannot establish novelty.</p><div id="caseStrip"><div><strong>0.4495</strong><div>Mean pLDDT · rank 10 of 57</div><small>9 lower &nbsp; / &nbsp; 47 higher</small></div>
+<p class="depth">MGYP100071022 is the one nomination for which Foldseek returned no alignment. At 0.4495 its chain mean is below every control. The three sulfur scores range from 43.69 to 46.30 out of 100.</p></div>
+<p class="thread onlyShort">For one nomination, the structure search returned no alignment. The model gives low scores to the three sulfur atoms in a partial match to a zinc-binding site. We cannot infer novelty from that result.</p><div id="caseStrip"><div><strong>0.4495</strong><div>Mean pLDDT · rank 10 of 57</div><small>9 lower &nbsp; / &nbsp; 47 higher</small></div>
 <canvas id="rankCase" class="screen" role="img" aria-label="Chain-mean pLDDT from zero to one. The nominated protein at 0.4495 falls below the lowest of the 49 controls, 0.7167."></canvas>
 <div class="print">Of 4,992 environmental scores, 797 were lower. Among the 229 with a local match, 10 were lower. The reference minimum was 0.7167.</div></div>
 <div id="specimen" class="screen">
@@ -30,7 +30,7 @@
 </div>
 <details id="caseFile"><summary>Inspect the evidence for MGYP100071022</summary>
 <p>The retained query file matches the archived model byte for byte. Foldseek completed and its output contains no row for this accession. There is no alignment score to interpret. Of all 229 environmental queries, only one other had no Foldseek row. It had both a sequence hit and a family hit, so it never joined the 57. No hit was recorded by MMseqs2 against UniRef50 or by PyHMMER against Pfam-A. NR was skipped. There is no linked biome, contig or activity measurement here.</p>
-<p>One detector, EnzyMM, reported a match to the three-cysteine template from M-CSA entry 881. Its recorded fit was 0.2568 Å after alignment. This measures resemblance to the selected template. The screen assigned its middle review tier on the strength of the fit and orientation. That tier does not estimate the probability of activity.</p>
+<p>One detector, EnzyMM, reported a match to the three-cysteine template from M-CSA entry 881. Its recorded fit was 0.2568 Å after alignment. This measures resemblance to the selected template. A rule using the fit and the detector’s combined classification put this protein in the middle review tier after both searches returned no hit. That tier does not estimate the probability of activity.</p>
 <div class="columns"><div><h3>Predicted confidence</h3><table><thead><tr><th>Scope</th><th>Value</th></tr></thead><tbody>
 <tr><td>Chain mean pLDDT</td><td>0.4495 / 1</td></tr><tr><td>Predicted TM score</td><td>0.2857 / 1</td></tr>
 <tr><td>Cys5 sulfur</td><td>46.30 / 100</td></tr><tr><td>Cys7 sulfur</td><td>44.91 / 100</td></tr><tr><td>Cys10 sulfur</td><td>43.69 / 100</td></tr></tbody></table>
@@ -42,5 +42,5 @@
 <p>Any claim of a new fold would require a credible structure and broader comparisons. A novel reaction is a separate claim requiring experimental evidence. The current screen establishes neither.</p>
 <a href="#oneMethods">Read the analysis in Methods ↗</a>
 </details>
-<div class="actions screen"><button data-example7="sulfur">See these scores among the 57 ↑</button><button class="go" id="atGap">Locate 0.4495 in the Confidence Gap ↑</button><button id="atMatch">Inspect the recorded match ↑</button><a href="#outcome">Check the controls ↓</a></div>
+<div class="actions screen"><button data-example7="sulfur">See these scores among the 57 ↑</button><button class="go" id="atGap">Select this protein in the group of 57 ↑</button><button id="atMatch">Select match 928 in Journey ↑</button><a href="#outcome">Check the controls ↓</a></div>
 </section>

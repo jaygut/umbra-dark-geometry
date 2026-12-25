@@ -2,7 +2,13 @@
 
 **Study cut** · 24 December 2026 at 08:12:20 UTC−5. The underlying pilot outputs were checked again against the archive on 25 December 2026 at 08:26 UTC−5. This is a frozen analysis. No new prediction or search was run for this edition.
 
-## Start with a decision, then count the evidence
+## Start with two records
+
+The opening protein MGYP10047409324 had a stored mean of 0.7447 and no accepted geometric match. No further search result was expected for that record. The repeated triangle comes from MGYP1000218198, with a stored mean of 0.6660. The first prediction illustrates the relation between sequence and fold. The second gives us a local observation to count.
+
+[Follow the environmental record](https://jaygut.github.io/umbra-dark-geometry/#principles) · [Switch to the measured triangle](https://jaygut.github.io/umbra-dark-geometry/#example)
+
+## Count the evidence
 
 A team with one experimental place available needs to know when two apparent reasons to choose a protein depend on the same observation. The 57 nominations are the 57 proteins with an accepted local template match and no reported hit in either completed sequence search. The **three comparisons below use this same selected group**. They were devised after the screen and had no influence on the nominations.
 
@@ -14,11 +20,21 @@ Of 49 modeled controls the lowest stored chain mean was 0.7167. Among the 4,992 
 
 For each match take the lowest score over all selected atoms. For each protein take the highest of those minima to test “at least one” and the lowest to test “every.” Compare each value to the inclusive guide before rounding for display. Each protein counts once per column.
 
-| Per-atom guide | At least one match | Every match |
-| --- | ---: | ---: |
-| ≥70/100 | 24 of 48 | 21 of 48 |
-| ≥80/100 | 7 of 48 | 6 of 48 |
-| ≥90/100 | 2 of 48 | 1 of 48 |
+| Per-atom guide | Matches | Sets of positions | Proteins with at least one | Proteins with every match |
+| --- | ---: | ---: | ---: | ---: |
+| None | 164 | 69 | 48 of 48 | 48 of 48 |
+| ≥70/100 | 80 | 31 | 24 of 48 | 21 of 48 |
+| ≥80/100 | 33 | 12 | 7 of 48 | 6 of 48 |
+| ≥90/100 | 18 | 4 | 2 of 48 | 1 of 48 |
+
+The first three numerical columns regroup the same matches within a row. The last column answers a different question about all recorded matches on a protein. Switch the [instrument](https://jaygut.github.io/umbra-dark-geometry/#repeated) to all 57 and the counts change.
+
+| Per-atom guide | Matches | Sets of positions | Proteins with at least one | Proteins with every match |
+| --- | ---: | ---: | ---: | ---: |
+| None | 237 | 90 | 57 of 57 | 57 of 57 |
+| ≥70/100 | 150 | 49 | 32 of 57 | 27 of 57 |
+| ≥80/100 | 79 | 25 | 13 of 57 | 9 of 57 |
+| ≥90/100 | 19 | 5 | 3 of 57 | 1 of 57 |
 
 For 30 of the 48 proteins, only one match was available. The two rules necessarily agree for them. The three proteins that change at 70 are all among the eight with the most matches. This illustrates how the opportunity to qualify can vary across proteins. These cutoffs have no established operating characteristics.
 
@@ -27,6 +43,8 @@ For 30 of the 48 proteins, only one match was available. The two rules necessari
 [The Illusion of Abundance](https://jaygut.github.io/umbra-dark-geometry/#abundance) regroups matches within a protein when the complete unordered set of chain identifiers and residue numbers agrees. We ignore the template and named atom in forming that key. Among 229 proteins, 858 matches reduce to 389 sets. In the nominated subset, 237 matches reduce to **90 sets on 57 proteins**. The top eight contributed 162 matches (68.4%). The eighth had 16 and the ninth had four. There was no tie at this boundary. Different sets can still share residues.
 
 [Follow MGYP1000218198](https://jaygut.github.io/umbra-dark-geometry/#repeated). Its 25 matches occupy six sets. Matches 211–225, from 15 templates drawn from 12 M-CSA entries, reuse exactly the same three atoms. This stronger equivalence was checked separately from the position grouping. His357 CG, Glu358 OE1 and His361 CG have scores of 93.46, 90.21 and 94.09 out of 100. The chain mean is 0.6660. Counting each match as an independent observation would exaggerate the evidence. The [sample review note](https://jaygut.github.io/umbra-dark-geometry/#review) shows what a reviewer could report.
+
+Inside the fixed 48 at 90, the 15 matches are joined by match 226, which adds a fourth position on the same protein. Matches 668 and 669 on MGYP10075410234 account for the remaining two. On each protein one set is contained in the other. These are 18 recorded matches, four sets and two proteins. None of these three counts estimates a number of independent functions.
 
 ### Evidence can coincide without being independent
 
@@ -44,6 +62,8 @@ For 30 of the 48 proteins, only one match was available. The two rules necessari
 | No | No | No | 41 |
 | **9 total** | **3 total** | **9 total** | **57** |
 
+The two proteins meeting all three conditions are MGYP10002674385 and MGYP10045545159. The 90-point example above requires a chain mean strictly below 0.7167. This comparison requires a chain mean at or above it. No accession could appear in both pairs. The absence of an intersection follows from the definitions alone. If the 90-point comparison includes all 57, it gains one match, 567 on MGYP10045545159. The groups then share one protein. This is a change of eligibility.
+
 The group of 41 includes one query with no reported row. Its E-value is missing. Of 237 matches, five on three proteins had local overlap. For MGYP10053167880 the two detectors shared positions but referred to M-CSA entries 384 and 192. Both methods draw on M-CSA, so errors may be correlated. Structural alignments may cover only part of the chain. The available summaries do not establish that the selected atoms align. Overlap among these conditions cannot validate a ranking or a molecular function.
 
 ## An audit of the control panel
@@ -54,6 +74,8 @@ The 104 representatives were selected for an active-site feature in a reviewed r
 | --- | ---: | ---: | ---: | ---: |
 | Trypsin, PF00089 | 79 | 39 | 27 | 27 |
 | Carboxylesterase, PF00135 | 25 | 10 | 8 | 0 |
+
+EnzyMM 0.5.0 used both fitted distance and residue orientation. Its [default classifier](https://github.com/RayHackett/enzymm/tree/9d1e44251f9ef2b385b7ce7ccbaeedc4d0c3192a/enzymm) can pass an unclassified case. All 94 accepted control matches and all 954 accepted pilot matches, including reused controls, had positive combined classifications. The screen also applied a separate 1.5 Å fit ceiling. The three lengths in the atlas omit orientation. [Reflecting a fourth landmark](https://jaygut.github.io/umbra-dark-geometry/#mirror) isolates the limitation of distances.
 
 The search reported 94 matches on 35 controls. A recovery required at least one accepted match. It did not require a particular position. Pooling positions across matches covered all listed positions in 34 of these 35 proteins. Seven had fewer than three annotations. Of 28 with three annotations, 27 had all three covered.
 
@@ -126,4 +148,4 @@ The control atlas uses a further subset of 27 comparable sites. The original mat
 
 ## A decision under uncertainty
 
-For this record, an unresolved search warrants review. It does not establish a novel enzyme or justify ranking it above a proven alternative. An industrial review would also need a defined reaction, performance requirements and outcomes for alternative choices. No tested ranking policy or commercial gain follows from this pilot. [See the proposed comparison](https://jaygut.github.io/umbra-dark-geometry/#test).
+The unmatched structural query remains unresolved. Its status gives no basis for placing it above an established catalyst. The pilot was designed to flag matches without sequence hits. An industrial team may prefer a well-characterized family. An industrial review would also need a defined reaction, performance requirements and outcomes for alternative choices. No tested ranking policy or commercial gain follows from this pilot. [See the proposed comparison](https://jaygut.github.io/umbra-dark-geometry/#test).

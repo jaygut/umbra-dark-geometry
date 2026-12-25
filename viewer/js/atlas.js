@@ -99,8 +99,8 @@ function refreshAtlas(){
  return
  }
  let {r,pos,winner,lead,d}=ordered(),info=group+' · Site/entry '+[A.a,A.b].map(k=>S[k].idx+'/'+S[k].entry).join(' → ');
- let note=winner+' leads second by '+f5(lead)+' Å';if(t==='drop'&&A.ghost)note='Two sides → '+neighbors(A.a,0,l,ghostDim())[0]+' · omit '+labels[ghostDim()];
- $('pairRead').innerHTML='<small>'+group+' <br>Site / entry '+[A.a,A.b].map(k=>S[k].idx+'/'+S[k].entry).join(' → ')+'</small><div><strong>Difference '+f5(d)+' Å</strong> &nbsp; #'+pos+(pos>A.k?' · outside top '+A.k:' / '+(n-1))+'</div><span>'+note+'</span>';
+ let note=winner+' leads by '+f5(lead)+' Å';if(t==='drop'&&A.ghost)note='Two sides → '+neighbors(A.a,0,l,ghostDim())[0]+' · omit '+labels[ghostDim()];
+ $('pairRead').innerHTML='<small>'+group+' <br>Site / entry '+[A.a,A.b].map(k=>S[k].idx+'/'+S[k].entry).join(' → ')+'</small><div><strong>Difference '+f5(d)+' Å</strong> <b>#'+pos+(pos>A.k?' · outside top '+A.k:' / '+(n-1))+'</b></div><span>'+note+'</span>';
  $('printedSelection').innerHTML='<h3>Selected comparison · '+A.a+' → '+A.b+'</h3><p>'+info+' · site difference '+f5(d)+' Å · rank '+pos+'. '+note+'.</p>'+tableSides();
  $('mini').innerHTML=t==='drop'?ghostReport():tableSides()+'<div class="rankMini">'+r.slice(0,3).map(([k,d],i)=>'<button data-best="'+k+'">'+(i+1)+' &nbsp; '+k+' &nbsp; '+f5(d)+' Å</button>').join('')+'</div>';
  listen('[data-best]',b=>choose({b:b.dataset.best,manual:true}));
@@ -256,11 +256,27 @@ field.onkeydown=e=>{if(!e.key.startsWith('Arrow')||A.lock||A.proj!=='3D')return;
 function projectMode(p){choose({proj:p,view:flat[p]||home})}
 function triangles(){
  let [c,w,h]=prepare('triangles');if(!w||!h||missing().length)return;
- let L=Math.max(...[A.a,A.b].flatMap(k=>vec(k))),scale=Math.min((w/(A.overlay?1:2)-52)/L,(h-38)/(L*.75));
- for(let [j,k] of [A.a,A.b].entries()){
- let [x,y,z]=vec(k),left=(x*x+z*z-y*y)/(2*z),up=Math.sqrt(x*x-left*left),base=h*.68,q=(A.overlay?w/2-L*scale*.5:w*(.25+j*.5)-z*scale*.5),p=[[q+scale*left,base-scale*up],[q,base],[q+z*scale,base]],ink=j?'ice':'ember';
- for(let [a,b] of pairs)seg(c,p[a],p[b],ink,1.65,j?[4,3]:[]);
- p.forEach((v,i)=>{dotAt(c,v,j?5:3,ink,j===1);if(!A.overlay||!j)textAt(c,'HDS'[i],v[0],v[1]+(i?14:-14),ink,'center')})
+ // Align Asp with the origin and Ser with the positive axis. An obtuse angle
+ // at Asp puts His left of that origin. Fit both signed extents to the canvas.
+ const shapes=[A.a,A.b].map(k=>{
+  const [x,y,z]=vec(k),dx=(x*x+z*z-y*y)/(2*z),rise=Math.sqrt(Math.max(0,x*x-dx*dx));
+  return {dx,z,rise,lo:Math.min(0,dx),hi:Math.max(z,dx)}
+ });
+ const lo=Math.min(...shapes.map(t=>t.lo)),hi=Math.max(...shapes.map(t=>t.hi));
+ const height=Math.max(...shapes.map(t=>t.rise)),span=A.overlay?hi-lo:Math.max(...shapes.map(t=>t.hi-t.lo));
+ const top=22,bottom=whole()?24:42,space=Math.max(1,h-top-bottom);
+ const scale=Math.min((w/(A.overlay?1:2)-48)/span,space/height),base=top+(space+height*scale)/2;
+ const outlines=shapes.map((t,j)=>{
+  const origin=A.overlay?(w-(hi+lo)*scale)/2:w*(.25+j*.5)-(t.hi+t.lo)*scale/2;
+  return [[origin+t.dx*scale,base-t.rise*scale],[origin,base],[origin+t.z*scale,base]]
+ });
+ for(const [j,p] of outlines.entries()){
+  const ink=j?'ice':'ember';
+  for(const [a,b] of pairs)seg(c,p[a],p[b],ink,1.65,j?[4,3]:[]);
+  p.forEach((v,i)=>{
+   dotAt(c,v,j?5:3,ink,j===1);
+   if(!A.overlay||!j||Math.abs(v[0]-outlines[0][i][0])>24)textAt(c,'HDS'[i],v[0],v[1]+(i?14:-14),ink,'center')
+  })
  }
  textAt(c,'1 Å',8,h-13,'gray','left',10);seg(c,[8,h-3],[8+scale,h-3],'ivory',1.5)
 }
@@ -328,7 +344,7 @@ $('trick').onclick=()=>{guided(-1);scenario(3);atlasJump()};$('race').onclick=()
 function stability(){
  let ranks=data.common.map(k=>runs.map((_,r)=>neighbors(k,r,data.common)[0])), rows=runs.map((_,r)=>nrank(H,r,data.common));
  $('rankLead').textContent='P00776 · matched 26 only · Å';
- $('rank').innerHTML=rows.map((q,r)=>'<button data-example="'+r+'" class="rank"><span>'+runs[r]+'</span><span>'+q[0][0]+'</span><span>'+fmt(q[0][1])+'</span><span>'+f5(q[1][1]-q[0][1])+'</span></button>').join('');
+ $('rank').innerHTML=rows.map((q,r)=>'<button data-example="'+r+'" class="rank" aria-label="'+runs[r]+', nearest '+q[0][0]+', site difference '+f5(q[0][1])+' ångströms, gap to second '+f5(q[1][1]-q[0][1])+' ångströms. Open the 26 matched controls."><span>'+['Reference','Earlier','Pilot'][r]+'</span><span data-rank8="Nearest">'+q[0][0]+'</span><span data-rank8="Diff. Å">'+f5(q[0][1])+'</span><span data-rank8="Gap Å">'+f5(q[1][1]-q[0][1])+'</span></button>').join('');
  listen('[data-example]',b=>{guided(-1);choose({...defaults(),run:+b.dataset.example,cohort:'cross',zoom:1});atlasJump()});
  $('persistRows').innerHTML=['Earlier','Pilot','Both'].map((s,i)=>{let h=ranks.map(q=>i===2?q.every(x=>x===q[0]):q[i+1]===q[0]);return '<div class="persist">'+s+'<div>'+h.map((x,i)=>'<i title="'+data.common[i]+'" class="'+(x?'held':'')+'"></i>').join('')+'</div>'+h.filter(Boolean).length+' / 26</div>'}).join('')+'<small>Long marks retain the reference nearest, short ones change. One mark per matched accession in order.</small>'
 }
