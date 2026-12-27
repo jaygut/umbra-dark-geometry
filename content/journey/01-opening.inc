@@ -1,13 +1,13 @@
 <section id="opening" class="hero" data-label="Molecular biodiversity"><div id="first8"><div id="shot">
 <div class="copy">
-<div class="tag">Research prototype &nbsp; / &nbsp; VIII</div>
+<div class="tag">Research prototype &nbsp; / &nbsp; IX</div>
 <div class="glossV">Computational bioprospecting for industrial enzymes</div>
 <h1>Which of nature’s molecular solutions are worth testing?</h1>
 <p class="thread depth">Microbial enzymes speed up reactions. From a community’s DNA we can infer more proteins than a lab can test. <span class="citeIV"><a href="#ref-FM">[FM]</a></span></p>
-<p class="thread depth">A process chemist needs the right product fast enough. Umbra shows which atoms support a predicted match. Could that change the shortlist?</p>
+<p class="thread depth">A process chemist has a limited testing budget. Umbra shows which atoms support a predicted match. Would that change which enzymes earn a place?</p>
 <p class="thread onlyShort">A biocatalysis team needs the right product fast enough. Microbial DNA offers more proteins than the lab can test.</p>
-<p class="thread onlyShort">Umbra lets a chemist inspect predicted shapes. Could that improve the shortlist?</p>
-<div class="actions screen"><a class="go" href="#principles">Follow one protein ↓</a><a class="onlyShort" id="briefOffer8" href="#test">Partner review ↓</a></div>
+<p class="thread onlyShort">Would a different shortlist deliver more successes with the same testing budget? Inspect the evidence before investing.</p>
+<div class="actions screen"><a class="go" href="#principles">Follow one protein ↓</a><a id="briefOffer8" href="#campaign">The industrial case ↓</a></div>
 </div>
 <figure><figcaption><b>MGYP10047409324</b><span>Environmental record · predicted structure</span></figcaption>
  <div class="object"><div class="slot" data-kind="hero" id="hero" role="img" aria-label="Predicted environmental protein MGYP10047409324, 226 positions. Drag or use arrow keys to rotate. Home resets."><img alt="Predicted environmental protein MGYP10047409324, 226 positions" src="data:image/jpeg;base64,[[umbra:base64:materials/plates/figure-1.jpg]]"></div><div class="tools screen"><button data-zoom="1.2" aria-label="Zoom in">+</button><button data-zoom="0.833333" aria-label="Zoom out">−</button><button data-reset>Reset view</button></div></div>

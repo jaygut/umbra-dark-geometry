@@ -37,6 +37,7 @@ class Reader(HTMLParser):
         self.ids, self.targets = set(), set()
         self.resources, self.policy = [], ""
         self.figures = 0
+        self.section_depth = self.chapters = self.nested_scenes = 0
         self.in_link = False
         self.link_text = ""
         self.trace = {}
@@ -45,6 +46,13 @@ class Reader(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "section":
+            if "data-label" in a:
+                if self.section_depth:
+                    self.nested_scenes += 1
+                else:
+                    self.chapters += 1
+            self.section_depth += 1
         if "id" in a:
             check(a["id"] not in self.ids, f"duplicate ID {a['id']}")
             self.ids.add(a["id"])
@@ -73,6 +81,9 @@ class Reader(HTMLParser):
             self.link_text += value
 
     def handle_endtag(self, tag):
+        if tag == "section":
+            self.section_depth -= 1
+            check(self.section_depth >= 0, "unbalanced section")
         if tag == "a":
             check(self.in_link and self.link_text.strip(), "empty or unbalanced link")
             self.in_link = False
@@ -100,9 +111,19 @@ def reader():
     scenes = {"hidden-confidence", "annotation", "abundance", "convergence", "review", "localMethods",
               "setMethods", "overlapMethods", "repeated", "atlas", "decision", "exception"}
     check(scenes <= parser.ids, "linked evidence views")
-    check(markup.count("data-label=") >= 23, "journey chapter inventory")
+    check((parser.chapters, parser.nested_scenes, parser.section_depth) == (24, 7, 0), "journey chapter inventory")
+    check({"campaign", "geometry9", "effort9", "value9", "account9", "countsource9", "library9"} <= parser.ids,
+          "campaign, recount and decision destinations")
+    check("noindex" not in markup.lower() and "Umbra 9.0.0 ·" in markup and
+          "Umbra · Dark Geometry IX" in markup and "Umbra 8.0.0 ·" not in markup, "release labels")
+    check(markup.count("10.17632/jn4sfsrz8x.2") >= 1 and "https://creativecommons.org/licenses/by/4.0/" in markup,
+          "campaign attribution")
+    check(all(text in markup for text in ("18,416", "8,916", "9,500", "13,875", "132 of the 147")),
+          "campaign and recount captions")
     check(not parser.resources and "connect-src 'none'" in parser.policy, "external dependency or missing policy")
-    check(markup.count("Founder and Principal Scientist, ") == 1 and markup.count('<h2 id="creditTitle">Research collaborators</h2>') == 1, "credit scope")
+    check(markup.count('<h2 id="creditTitle">Research collaborators</h2>') == 1 and
+          markup.count('class="byline"') == 1 and "Graph of Life" not in markup and
+          "Jay Gutiérrez, PhD" in markup and "Javier Correa Álvarez, PhD" in markup, "credit scope")
     check(markup.count("MIT License") >= 2 and "SIL OPEN FONT LICENSE" in markup, "notices")
     print(f"PASS  Reader, {len(hashes)} inputs, {parser.figures} paper figures, {len(parser.targets)} internal targets")
 
@@ -247,6 +268,23 @@ def distinct_evidence(nominated):
             (all_ids, [(237, 90, 57, 57), (150, 49, 32, 27), (79, 25, 13, 9), (19, 5, 3, 1)])]:
         check([summarize(pool, g)[0] for g in guides] == expected, "guide sensitivity")
         print(f"PASS  {len(pool)} proteins · matches, sets, any, every at no guide / 70 / 80 / 90 · {expected}")
+
+    # Recompute the three panels independently from the archived display rows.
+    # The unique atom map above ensures no repeated atom was discarded within a match.
+    freq = Counter(p for p, _ in rows)
+    ordered = sorted(all_ids, key=lambda p: (-freq[p], p))
+    check(freq[ordered[7]] > freq[ordered[8]], "unambiguous top eight")
+    top = set(ordered[:8])
+    counts = read("coverage")["repeats"]
+    for label, pool, expected in [
+            ("double_absence", all_ids, [57, 237, 90, 147]),
+            ("concentrated", top, [8, 162, 30, 132]),
+            ("remaining", all_ids - top, [49, 75, 60, 15])]:
+        unique = len({(p, fields[2]) for (p, _), fields in rows.items() if p in pool})
+        total = sum(freq[p] for p in pool)
+        check([len(pool), total, unique, total - unique] == counts[label] == expected,
+              "distinct recorded atom observations for " + label)
+    print("PASS  237 matches, 90 distinct observations, 132 of 147 repeats on eight proteins")
 
     first, second = "MGYP1000218198", "MGYP10075410234"
     _, high = summarize(eligible, 90)
@@ -447,8 +485,28 @@ def atlas(panels):
     print("PASS  Backbone RMS changes across 43,956 full-chain and 16,471 within-span pairs")
 
 
+def campaign():
+    """Check published coverage arithmetic from aggregate counts, without imputing outcomes."""
+    d = read("coverage")
+    check(set(d) == {"initial", "first", "amine", "maxAmine", "carbonyl", "repeats"}, "coverage fields")
+    check((d["initial"], d["first"], d["carbonyl"], d["maxAmine"]) == (175, 54, 95, 90), "panel sizes")
+    hist = d["amine"]
+    check(all(0 < n <= d["maxAmine"] and count > 0 for n, count in hist) and
+          len(dict(hist)) == len(hist), "amine coverage frequencies")
+    later = sum(count for _, count in hist)
+    amine = sum(n * count for n, count in hist)
+    carbonyl = later * d["carbonyl"]
+    check(d["initial"] * d["first"] == 9450 and later == 100, "initial and follow-up cohorts")
+    check((amine, carbonyl, amine + carbonyl) == (8916, 9500, 18416), "follow-up records")
+    check(later * d["maxAmine"] - amine == 84, "gaps inside the follow-up cohort")
+    check((d["initial"] - later) * (d["maxAmine"] + d["carbonyl"]) == 13875,
+          "unreported combinations outside the follow-up cohort")
+    print("PASS  Campaign totals and missing records from aggregate counts. No success rate inferred.")
+
+
 if __name__ == "__main__":
     reader()
+    campaign()
     panels = read("panels")
     pilot(panels, confidence(panels))
     atlas(panels)

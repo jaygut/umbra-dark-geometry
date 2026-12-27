@@ -435,7 +435,7 @@ function note7(r,s,fixed=false){
  const count=series[0].filter(x=>x.v===r).length;
  const keys=series[1].filter(x=>x.v===r).length;
  const lines=[
- 'Umbra · Dark Geometry VIII',
+ 'Umbra · Dark Geometry IX',
  (fixed?'Fixed sample':'Selected review')+' · '+r.id+' · match '+s.call,
  'Environmental pilot read 24 December 2026, 08:12:20 UTC−5',
  '',
@@ -481,7 +481,7 @@ function note7(r,s,fixed=false){
  'The pilot has no measured outcome for an industrial reaction. The observations cannot establish binding, activity, rate, selectivity or novelty. No rank is recommended.',
  '',
  'Source and scope',
- 'Umbra 8.0.0 · The Hidden Confidence Gap, The Illusion of Abundance and The Convergence of Evidence. Positions follow model numbering.',
+ 'Umbra 9.0.0 · The Hidden Confidence Gap, The Illusion of Abundance and The Convergence of Evidence. Positions follow model numbering.',
  'Adapted from the MGnify Protein Database (EMBL-EBI) and M-CSA annotations (EMBL-EBI, CC BY 4.0). See Sources & permissions [MG] [MC] [BY] in the reader. The MIT grant covers viewer and verification software only.'
  ];
  return lines.join('\n')+'\n'

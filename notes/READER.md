@@ -17,7 +17,7 @@ The loader accepts local paths from [content/reader.in](../content/reader.in) an
 
 | Directory or file | Responsibility |
 | --- | --- |
-| [content/journey](../content/journey) | Twenty-three narrative scenes. The stage archive is nested inside the pipeline scene. |
+| [content/journey](../content/journey) | Twenty-four narrative scenes. The stage archive is nested inside the pipeline scene. |
 | [content/paper.inc](../content/paper.inc) | Working draft, five main figures and bibliography. |
 | [viewer/js/molecules.js](../viewer/js/molecules.js) | Model transforms, surface rendering, cutaways, projection and the non-WebGL fallback. |
 | [viewer/js/atlas.js](../viewer/js/atlas.js) | Neighbor ordering, guide, graph, pair and matrix views. |
@@ -27,12 +27,15 @@ The loader accepts local paths from [content/reader.in](../content/reader.in) an
 | [viewer/js/nomination.js](../viewer/js/nomination.js) | Search sensitivity, the single unmatched nomination and the two-objective review. |
 | [viewer/js/linked-evidence.js](../viewer/js/linked-evidence.js) | Model scores, grouping by position set and overlapping evidence. |
 | [viewer/js/review.js](../viewer/js/review.js) | Sequence markers, counting units, saved notes and navigation history. |
+| [viewer/js/campaign.js](../viewer/js/campaign.js) | Anonymous coverage counts, three campaign views and the repeat-count controls. |
 | [viewer/js/navigation.js](../viewer/js/navigation.js) | Scene links, routes, dialogs and print transitions. |
 | [materials](../materials) | Display data, fonts, renderings and appearance settings, outside the software license. |
 
 ## Reading the compact data
 
-All files below are in [materials/data](../materials/data). Join by accession. Array positions are zero-based unless a stored field explicitly names a one-based sequence or queue position.
+The [coverage file](../materials/data/coverage.json) contains aggregate counts only. Each amine pair gives the number of records followed by the number of enzymes with that many records. The repeat arrays give proteins, matches, distinct observations and repeats. The campaign and the environmental study are separate populations. No identifier joins them.
+
+The nine environmental and control display files below are in [materials/data](../materials/data). Join these by accession. Array positions are zero-based unless a stored field explicitly names a one-based sequence or queue position.
 
 - **panels.json** holds the queue and control panel. Queue rows contain accession, length, disorder, cell number, chain mean and a join flag. The completed queue is authoritative for the final view. Historical counts and auxiliary summaries must be interpreted at their own cut. For the atlas, `sites[id].xyz` stores three selected points per run. A point contains x, y, z in ångströms and an atom score. The three run positions are reference, earlier and pilot repeat. The original missing entry stays null in this matched comparison.
 - **confidence.json** holds sorted reference and environmental pairs in `R` and `E`. Divide the integer scores by 10,000. Each `first` value gives the earliest displayed checkpoint containing the corresponding environmental ID. Checkpoint sizes include controls before exclusions. The chart reports the fraction with score strictly less than the movable line and gives ties separately.
@@ -44,6 +47,8 @@ All files below are in [materials/data](../materials/data). Join by accession. A
 - **backbone.json** contains three 297-position traces of the control P00776. **comparisons.json** holds family, repeat and reflection comparisons. **surfaces.json** contains six compressed display meshes. The meshes are for visualization. The rulers use the stored coordinates.
 
 ## Operating the instruments
+
+**The industrial case.** [Open the campaign](https://jaygut.github.io/umbra-dark-geometry/#campaign). Compare First screen, Follow-up and Missing outcomes. Drag or focus the figure and use the arrow keys to turn it. Home restores the view. Position, angle and depth organize anonymous counts and have no chemical interpretation. The text under the figure gives the totals and the attribution.
 
 **One chain, two views.** [Follow a position](https://jaygut.github.io/umbra-dark-geometry/#principles) on the sequence of MGYP10047409324 to its alpha carbon on the predicted backbone. The drawing uses a fixed orthographic projection of the coordinates, one scale for both directions and depth shading. X at 76, 160 and 190 denotes an unknown residue identity. The separate example uses only the selected atoms on MGYP1000218198.
 

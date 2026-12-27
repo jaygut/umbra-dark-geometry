@@ -1,10 +1,20 @@
 # Umbra · Dark Geometry
 
-**Computational bioprospecting for industrial enzymes** &nbsp; · &nbsp; Research prototype &nbsp; · &nbsp; VIII
+**Computational bioprospecting for industrial enzymes** &nbsp; · &nbsp; Research prototype &nbsp; · &nbsp; IX
 
-[Follow one protein](https://jaygut.github.io/umbra-dark-geometry/#opening) · [Decision for a partner](https://jaygut.github.io/umbra-dark-geometry/#decision) · [Control atlas](https://jaygut.github.io/umbra-dark-geometry/#atlas) · [Methods and preliminary results](https://jaygut.github.io/umbra-dark-geometry/#paper) · [Offline HTML](https://github.com/jaygut/umbra-dark-geometry/releases/download/v8.0.0/Umbra.html)
+[The industrial case](https://jaygut.github.io/umbra-dark-geometry/#campaign) · [Follow one protein](https://jaygut.github.io/umbra-dark-geometry/#opening) · [Decision for a partner](https://jaygut.github.io/umbra-dark-geometry/#decision) · [Control atlas](https://jaygut.github.io/umbra-dark-geometry/#atlas) · [Methods and preliminary results](https://jaygut.github.io/umbra-dark-geometry/#paper) · [Offline HTML](https://github.com/jaygut/umbra-dark-geometry/releases/download/v9.0.0/Umbra.html)
 
-[![An environmental record with 226 positions and its predicted molecular surface. The geometric search found no accepted match on this model.](media/opening.jpg)](https://jaygut.github.io/umbra-dark-geometry/#opening)
+[![An environmental record with 226 positions and its predicted molecular surface. The geometric search found no accepted match on this model.](media/ix-opening.png)](https://jaygut.github.io/umbra-dark-geometry/#opening)
+
+## Would you pay to change an enzyme shortlist?
+
+A biocatalysis team has a fixed testing budget. Could a different shortlist have delivered more useful results? Start with a completed campaign. Identify the choices that would change, then check whether those alternatives have comparable measurements.
+
+[![In the second stage, 100 strands carry 18,416 records. The open rings represent 75 enzymes with no follow-up records.](media/ix-campaign.png)](https://jaygut.github.io/umbra-dark-geometry/#campaign)
+
+In a [published campaign](https://data.mendeley.com/datasets/jn4sfsrz8x/2), 175 enzymes appear in the first screen. The same 100 appear in both follow-up tables. The remaining 75 could change the comparison, yet the later tables tell us nothing about how they would have performed. [Turn the figure and inspect the gaps](https://jaygut.github.io/umbra-dark-geometry/#campaign).
+
+An independent review could tell a team whether its records support a buying decision and where a different conclusion remains possible. Umbra has yet to demonstrate savings, a better shortlist or customer demand. In a [separate retrospective analysis](https://jaygut.github.io/umbra-dark-geometry/#geometry9), adding the tested geometric information lowered average success in all three comparisons.
 
 ## Which of nature’s molecular solutions are worth testing?
 
@@ -29,6 +39,8 @@ The [opening protein](https://jaygut.github.io/umbra-dark-geometry/#principles),
 On a [different protein](https://jaygut.github.io/umbra-dark-geometry/#example), **MGYP1000218198**, 15 of 25 matches use the very same three atoms. Each template may suggest a different interpretation. A chemist could examine the triangle once and retain the alternatives in a [review note](https://jaygut.github.io/umbra-dark-geometry/#review).
 
 [![At an atom score guide of 90, eighteen matches connect to four sets of positions and two proteins. The fifteen matches on one triangle are visible on the left.](media/repetition.jpg)](https://jaygut.github.io/umbra-dark-geometry/#repeated)
+
+[Inspect repeated observations](https://jaygut.github.io/umbra-dark-geometry/#effort9) across 57 proteins. The 237 reported matches contain 90 distinct combinations of recorded atom fields. Eight proteins account for 132 of the 147 repeats. A team may already group them. A reduction in review time remains to be measured.
 
 ### Count the evidence three ways
 
@@ -62,7 +74,7 @@ Report substitutions, review effort and successful choices separately. Without o
 
 ## Run and verify
 
-Save [Umbra.html](https://github.com/jaygut/umbra-dark-geometry/releases/download/v8.0.0/Umbra.html) and open it in a modern browser with JavaScript. The study, atlas, manuscript and fonts are embedded. The reader supports keyboard navigation, reduced motion, a WebGL fallback and printing by route. Following an external reference requires a connection.
+Save [Umbra.html](https://github.com/jaygut/umbra-dark-geometry/releases/download/v9.0.0/Umbra.html) and open it in a modern browser with JavaScript. The study, atlas, manuscript and fonts are embedded. The reader supports keyboard navigation, reduced motion, a WebGL fallback and printing by route. Following an external reference requires a connection.
 
 From a checkout at this version, Python 3.10 or later is sufficient. No package installation, account, model download or compute cluster is required.
 
@@ -73,10 +85,12 @@ python3 -B tools/verify.py
 
 To regenerate the single file after editing a local copy, run `python3 -B tools/build.py`. Verification compares against the published fingerprint.
 
-[Reader architecture](notes/READER.md) · [Verification record](notes/VERIFICATION.md) · [Release fingerprint](release.json) · [Reuse and attribution](NOTICE.md) · [Previous release](https://github.com/jaygut/umbra-dark-geometry/releases/tag/v7.0.0)
+[Reader architecture](notes/READER.md) · [Verification record](notes/VERIFICATION.md) · [Release fingerprint](release.json) · [Reuse and attribution](NOTICE.md) · [Previous release](https://github.com/jaygut/umbra-dark-geometry/releases/tag/v8.0.0)
 
 ## Scope and citation
 
 The [MIT License](LICENSE) applies only to the viewer and verification code. The research data, editorial content, figures, branding and scientific pipeline are outside that grant. Third-party materials retain their own terms. See [NOTICE.md](NOTICE.md) before reusing materials from the combined file.
 
-Suggested software citation — *Umbra · Dark Geometry*, public research edition [8.0.0](https://github.com/jaygut/umbra-dark-geometry/releases/tag/v8.0.0), 25 December 2026. Cite the original sources for the underlying biology. The embedded manuscript is a working draft.
+The campaign counts and interactive illustration are Umbra’s transformations of [Joerg Schrittwieser’s dataset, v2](https://data.mendeley.com/datasets/jn4sfsrz8x/2) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The academic comparison uses a different historical study. See the [evidence notes](notes/EVIDENCE.md) for scope and limitations.
+
+Suggested software citation — *Umbra · Dark Geometry*, public research edition [9.0.0](https://github.com/jaygut/umbra-dark-geometry/releases/tag/v9.0.0), 27 December 2026. Cite the original sources for the underlying biology. The embedded manuscript is a working draft.

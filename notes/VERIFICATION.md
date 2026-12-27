@@ -1,9 +1,9 @@
-# Verification record · public edition 8.0.0
+# Verification record · public edition 9.0.0
 
-**Reader** · [docs/index.html](../docs/index.html) · 13,044,807 bytes · 25 December 2026
+**Reader** · [docs/index.html](../docs/index.html) · 13,078,445 bytes · 27 December 2026
 
 ```text
-SHA-256  e82386e0f6cbd4ce1335335102beef093b02d5b3a3dfe77192115ab92ed02aa2
+SHA-256  ca2df81dbfa3d4c1b78363382999ea8a663765fa4c4206aba326bca492e3c359
 ```
 
 ## What a reader can reproduce
@@ -15,13 +15,15 @@ python3 -B tools/build.py --check
 python3 -B tools/verify.py
 ```
 
-The assembly check renders 77 inputs and compares the bytes with the published reader. The verifier checks the input fingerprints in [release.json](../release.json), examines internal destinations, counts the five manuscript figures and recalculates results from the display inputs. The [evidence notes](EVIDENCE.md) define the comparisons.
+The assembly check renders 82 inputs and compares the bytes with the published reader. The verifier checks the input fingerprints in [release.json](../release.json), examines internal destinations, counts the five manuscript figures and recalculates results from the display inputs. The [evidence notes](EVIDENCE.md) define the comparisons.
 
 | Calculation | Expected outcome |
 | --- | --- |
 | Opening | MGYP10047409324, 226 positions, X at 76, 160 and 190, mean 0.7447, zero accepted matches |
 | Second protein | MGYP1000218198, 25 template matches on six position sets. Matches 211–225 use the same three named atoms across 12 M-CSA entries. |
 | Triangle | Predicted separations of 4.4004, 5.8321 and 5.9464 Å. The worked example and sample note drawings agree with these measurements after scaling by their respective 1 Å bars. |
+| Campaign coverage | 175 initial, 100 in both later tables, 18,416 follow-up records, 75 with no reported follow-up |
+| Exact recorded observations | 90 distinct, 147 repeats, 132 repeats from the eight proteins with most matches |
 | Queue membership | 5,046 distinct IDs, 4,992 environmental, 54 reused controls |
 | Strictly below 0.7167 | 3,200 of 4,992, excluding two ties |
 | Environmental site inventory | 858 matches, 389 position sets on 229 proteins |
@@ -43,29 +45,29 @@ The assembly check renders 77 inputs and compares the bytes with the published r
 
 ## Browser and print checks on these bytes
 
-These checks ran during release preparation. The two Python commands above reproduce the assembly and measurement checks. They do not run the browser tests or query the research archive.
+The release checks below ran on the assembled reader. The Python commands above check the file and the arithmetic. They do not launch a browser or retrieve original studies.
 
-| Check | Coverage |
+| Check | Observed result |
 | --- | --- |
-| Offline reader | Chromium 161 and WebKit 26.4 with remote requests blocked. Local sessions requested only the document. Both engines exercised widths of 360, 390, 820, 1,280 and 1,440 CSS pixels. |
-| Opening and navigation | 36 opening checks across both routes, including short screens and reduced motion. Each engine opened 161 direct fragments separately, including legacy figure destinations. The home, example, partner, evidence and Methods paths were exercised with selection changes, Back and Forward. |
-| Interaction and layout | Touch emulation, keyboard, enlarged text, short landscape screens and a Chromium fallback without WebGL. The sequence projection was checked against all 226 alpha carbons. Citation checks included empty, nested and split links. |
-| All eight sliders | In 80 checks across two engines and five widths, each range showed a visible track on black. Keyboard tests moved between extremes and a tap or click selected an interior value. |
-| Counting unit | In 11 browser sessions, all 24 combinations of starting group, guide and unit agreed with an independent count. A pin outside the active group stayed identifiable. Tests distinguished the fixed example from a saved live selection. |
-| Linked scenes | 89 actions in each of 11 sessions. Both a desktop Chromium and a narrow WebKit session inspected all 237 matches on the 57 nominations and their 814 displayed atom scores. |
-| Atlas | 368 actions across four sessions. The detailed pass included 101 slider positions, 729 matrix buttons, 26 rank rows and 107 family or shift selections. Each of four separate passes exercised 27 focus accessions and 702 ordered pairs. |
-| Triangle scale | 3,080 pair drawings across two engines, five widths and three prediction states, with either P00776 or Q6IE06 in focus. We checked both separate and overlaid views. Side lengths reconstructed from drawing commands and the 1 Å ruler agreed with coordinates to within 10⁻¹⁰ Å. Endpoints, labels and the pair rank were checked for clipping or splitting. The test concerns drawing accuracy only. |
-| Environmental records | Both engines displayed all 858 matches and 4,095 pair distances. Ten case sessions checked the link between the single missing alignment, the confidence field and the review objective. |
-| Downloads | Ten sessions saved the fixed sample, a selected review of the same match, a review of the no-return case and the manuscript. Both engines generated notes for each of the 237 matches. |
-| Print and manuscript | Journey produced 36 pages, Decision 23 and Methods 19 in the Chromium proofs. All three had one ordered colophon, bibliography and notices. The working paper retained five main figures on screen, in the text export and in print. |
-| Citations and PDF links | Eight keyboard sessions checked the paired evolutionary references in both directions. All 121 internal PDF links resolved, including 96 citations to pages bearing the cited code. Chromium printing and a separate WebKit print-event simulation restored all screen link addresses. |
-| Embedded assets | 24 inline vector graphics, six decoded surface meshes, fonts and images. The reference audit covered 45 bibliography destinations and two collaborator links. Sixteen DOI records were checked against bibliographic registries. Some publishers restricted automated access. |
+| Offline loading | Chromium 161 and WebKit 26.4 loaded the surface in WebGL without external resources. |
+| Responsive layout | Both engines checked widths of 320, 360, 390, 430, 768, 980, 1,280 and 1,440 CSS pixels. These were emulated viewports. |
+| Reading paths | Both engines exercised molecular rotation, reset, zoom, the backbone switch, the control atlas, campaign controls, repeat counts, the evidence dialog, the partner review and return from the manuscript. |
+| Direct links | Both engines opened the campaign, review, manuscript, Decision route, repeat counts, investment terms, separate comparison and data disclosure independently. |
+| Exports | Both engines saved the fixed review, selected review and manuscript as text. We checked the edition labels in the two notes and retained the manuscript’s original draft date. |
+| Print | Chromium produced 38 pages for Journey, 25 for Decision and 19 for Methods in the test configuration. We checked that the campaign appeared on the first two routes and that screen link addresses were restored. Pagination can vary. |
+| Fallbacks | With WebGL disabled in Chromium the opening used the trace and the campaign controls still worked. With JavaScript disabled the main campaign description and manuscript remained readable. |
 
-## Archive checks outside this repository
+See the [separate VIII verification record](https://github.com/jaygut/umbra-dark-geometry/blob/v8.0.0/notes/VERIFICATION.md) for previous tests. Its counts of browser actions pertain only to that release.
 
-The pilot was read on 24 December 2026 at 08:12:20 UTC−5. The previous edition checked the existing records again on 25 December at 08:26 UTC−5. All 18 primary file fingerprints and 12 further search and input fingerprints agreed. For VIII we used those frozen records. We calculated the new tables from both the archived rows and the compact data released with the reader. These are post hoc comparisons on the same pilot. There was no new prediction, database search or experimental validation.
+## What the public package can verify
 
-The nine display datasets are unchanged from [VII](https://github.com/jaygut/umbra-dark-geometry/releases/tag/v7.0.0). We joined by protein and site index, checked for duplicate keys and tested atom identity separately from residue-set membership. The position key includes the protein and the unordered set of chain identifiers and sequence numbers. The score guides use the inclusive minimum over each match’s selected atoms before display rounding. There were no exact atom ties at 70, 80 or 90. The chain comparison uses the strict inequality on archived four-decimal means.
+The reader uses the nine earlier display datasets and one new [aggregate file](../materials/data/coverage.json). The verifier checks the 24 main chapters, seven nested stages and 119 distinct internal destinations. It derives the repeat counts from the displayed records. It checks coverage arithmetic from anonymous frequencies. It cannot reconstruct the campaign’s original identifier sets or rerun the separate academic comparison. [Source fingerprints and definitions](EVIDENCE.md) describe those boundaries.
+
+## Historical pilot checks from VIII
+
+The pilot was read on 24 December 2026 at 08:12:20 UTC−5. The team checked the existing records again on 25 December at 08:26 UTC−5. All 18 primary file fingerprints and 12 further search and input fingerprints agreed. For VIII we used those frozen records. We calculated the new tables from both the archived rows and the compact data released with the reader. These are post hoc comparisons on the same pilot. There was no new prediction, database search or experimental validation.
+
+The nine original display datasets are unchanged from [VII](https://github.com/jaygut/umbra-dark-geometry/releases/tag/v7.0.0). We joined by protein and site index, checked for duplicate keys and tested atom identity separately from residue-set membership. The position key includes the protein and the unordered set of chain identifiers and sequence numbers. The score guides use the inclusive minimum over each match’s selected atoms before display rounding. There were no exact atom ties at 70, 80 or 90. The chain comparison uses the strict inequality on archived four-decimal means.
 
 We reconciled 266 submitted queries, comprising 229 environmental proteins and 37 reused controls. The comparison used 101,369 Foldseek rows and 23,572 MMseqs2 rows. We kept the first returned row among ties for the smallest E-value. Ten Foldseek and three MMseqs2 queries tied, including three nominations in Foldseek. We checked Pfam-A status separately. The submitted and archived coordinate files for the single nomination without an alignment were byte-identical.
 

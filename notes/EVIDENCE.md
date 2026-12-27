@@ -2,6 +2,48 @@
 
 **Study cut** · 24 December 2026 at 08:12:20 UTC−5. The underlying pilot outputs were checked again against the archive on 25 December 2026 at 08:26 UTC−5. This is a frozen analysis. No new prediction or search was run for this edition.
 
+## What changed in IX
+
+### Do the historical records settle the decision?
+
+The [campaign figure](https://jaygut.github.io/umbra-dark-geometry/#campaign) counts records from [Joerg Schrittwieser, Mendeley Data v2](https://data.mendeley.com/datasets/jn4sfsrz8x/2), published 10 February 2026 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Umbra aggregated the tables and drew the figure. Each strand represents one enzyme. The order is schematic and carries no chemical meaning.
+
+| Table in the deposit | Enzymes | Records | Unit |
+| --- | ---: | ---: | --- |
+| `ov-screen.csv` | 175 | 9,450 | 54 initial records per enzyme |
+| `div-screen_amine.csv` | 100 | 8,916 | Activity readings across up to 90 conditions per enzyme |
+| `div-screen_carbonyl.csv` | 100 | 9,500 | Yes or no calls across 95 conditions per enzyme |
+
+The two follow-up tables contain the same 100 enzyme identifiers. All occur in the first table. An enzyme’s panel label differs between files in one case. We counted identifiers and unique measurements. The total of 18,416 combines two types of record with different success definitions. It cannot be read as a pooled success rate.
+
+Among the 100, there are 84 gaps relative to a rectangular amine panel. For the 75 others, neither follow-up table has any records. The missing-outcomes view illustrates 75 × (90 + 95) = 13,875 possible combinations. We cannot tell from these tables whether anyone measured them elsewhere. We neither impute failures nor claim that all combinations would be appropriate. These counts cannot establish that any alternative shortlist would have been better.
+
+The [released frequencies](../materials/data/coverage.json) support an arithmetic check. The original identifier comparison requires the upstream deposit. The three source files had the following SHA-256 digests.
+
+```text
+0f47e4c6b81c16bfe9b54f4d01acb754ec920c4ed35f60ce255288c4bf463ea9  ov-screen.csv
+04d1b491b81c02194eb71acfa23f74348792c0d57145124166716af3c5ff34bb  div-screen_amine.csv
+136f6f3574ee135a9958030175b133e7c320366aef2e09dc93c2a0792b3bcf97  div-screen_carbonyl.csv
+```
+
+### What does a repeated observation mean?
+
+In the [environmental pilot](https://jaygut.github.io/umbra-dark-geometry/#effort9), we grouped matches within each protein by their complete recorded residue, atom, coordinate and confidence fields. Ordering does not matter. The verifier checks the number of atoms before grouping. A shared observation can have several interpretations.
+
+| Group | Matches | Distinct observations | Repeat appearances |
+| --- | ---: | ---: | ---: |
+| All 57 proteins | 237 | 90 | 147 |
+| Eight with the most matches | 162 | 30 | 132 |
+| Other 49 | 75 | 60 | 15 |
+
+Counting position sets also yields 90 in this particular archive. The definitions can differ in other data. A template match, an observation and a function are different units. The eight-protein group was identified after observing the match counts. These fractions do not measure saved effort.
+
+### Did the geometric information improve the outcome?
+
+The [separate academic comparison](https://jaygut.github.io/umbra-dark-geometry/#geometry9) uses historical measurements reported by [Martínez-Martínez and colleagues](https://acs.figshare.com/articles/dataset/Determinants_and_Prediction_of_Esterase_Substrate_Promiscuity_Patterns/5718190). The reference already knew substrate chemistry and whether a geometric measurement was available. We compared the average fraction of historical questions resolved successfully at equal capacity, keeping the partitions, outcome definition and tie treatment fixed. The three settings held out measurements in a previously observed library, enzyme families, or both families and chemical classes.
+
+Adding the tested group-level geometry and its interaction with chemistry lowered the mean in all three settings. The settings reuse data. This is one exploratory comparison, without independent replication or an inference of statistical significance. It supplies no evidence of commercial uplift. Only the qualitative result is reported here. The verifier cannot reproduce this analysis from the public package. The [campaign illustration](https://jaygut.github.io/umbra-dark-geometry/#campaign) and the environmental pilot come from separate sources.
+
 ## Start with two records
 
 The opening protein MGYP10047409324 had a stored mean of 0.7447 and no accepted geometric match. No further search result was expected for that record. The repeated triangle comes from MGYP1000218198, with a stored mean of 0.6660. The first prediction illustrates the relation between sequence and fold. The second gives us a local observation to count.
